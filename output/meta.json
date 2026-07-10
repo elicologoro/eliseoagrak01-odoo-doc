@@ -1,0 +1,12 @@
+{
+  "url": "https://eliseoagrak01.odoo.com",
+  "auth_mode": "bearer",
+  "downloaded_at": "2026-07-10T22:44:28.868111+00:00",
+  "odoo_version_endpoint": "https://eliseoagrak01.odoo.com/web/version",
+  "doc_endpoints": {
+    "index": "https://eliseoagrak01.odoo.com/doc-bearer/index.json",
+    "model": "https://eliseoagrak01.odoo.com/doc-bearer/<modelo>.json",
+    "json2_api": "https://eliseoagrak01.odoo.com/json/2/<modelo>/<metodo>"
+  },
+  "model_count": 263
+}

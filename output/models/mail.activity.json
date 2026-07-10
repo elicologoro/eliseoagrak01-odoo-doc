@@ -1,0 +1,4610 @@
+{
+  "model": "mail.activity",
+  "name": "Actividad",
+  "doc": "false",
+  "fields": {
+    "id": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "id",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "ID",
+      "type": "integer",
+      "ai": false,
+      "module": null
+    },
+    "display_name": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "summary",
+        "activity_type_id",
+        "summary"
+      ],
+      "exportable": true,
+      "groupable": false,
+      "manual": false,
+      "name": "display_name",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": false,
+      "store": false,
+      "string": "Nombre en pantalla",
+      "translate": false,
+      "trim": true,
+      "type": "char",
+      "ai": false,
+      "module": null
+    },
+    "res_model_id": {
+      "allow_hierachy_operators": false,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "res_model_id",
+      "readonly": false,
+      "relation": "ir.model",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Modelo de documento",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "res_model": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "res_model_id.model"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "res_model",
+      "readonly": true,
+      "related": "res_model_id.model",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Modelo de documento relacionado",
+      "translate": false,
+      "trim": true,
+      "type": "char",
+      "ai": false,
+      "module": "mail"
+    },
+    "res_id": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "model_field": "res_model",
+      "name": "res_id",
+      "readonly": false,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "ID del documento relacionado",
+      "type": "many2one_reference",
+      "ai": false,
+      "module": "mail"
+    },
+    "res_name": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "res_model",
+        "res_id"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "res_name",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Nombre del documento",
+      "translate": false,
+      "trim": true,
+      "type": "char",
+      "ai": false,
+      "module": "mail"
+    },
+    "activity_type_id": {
+      "allow_hierachy_operators": false,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": "['|', ('res_model', '=', False), ('res_model', '=', res_model)]",
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "activity_type_id",
+      "readonly": false,
+      "relation": "mail.activity.type",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Tipo de actividad",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "activity_category": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id.category"
+      ],
+      "exportable": true,
+      "groupable": false,
+      "help": "Las acciones pueden activar comportamientos específicos, como abrir la vista de calendario o marcar la actividad como hecha de forma automática al subir un documento",
+      "manual": false,
+      "name": "activity_category",
+      "readonly": true,
+      "related": "activity_type_id.category",
+      "required": false,
+      "searchable": true,
+      "selection": [
+        [
+          "default",
+          "Ninguno"
+        ],
+        [
+          "upload_file",
+          "Subir documento"
+        ],
+        [
+          "phonecall",
+          "Llamada"
+        ]
+      ],
+      "sortable": true,
+      "store": false,
+      "string": "Acción",
+      "type": "selection",
+      "ai": false,
+      "module": "mail"
+    },
+    "activity_decoration": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id.decoration_type"
+      ],
+      "exportable": true,
+      "groupable": false,
+      "help": "Cambia el color de fondo de las actividades relacionadas de este tipo.",
+      "manual": false,
+      "name": "activity_decoration",
+      "readonly": true,
+      "related": "activity_type_id.decoration_type",
+      "required": false,
+      "searchable": true,
+      "selection": [
+        [
+          "warning",
+          "Alerta"
+        ],
+        [
+          "danger",
+          "Error"
+        ]
+      ],
+      "sortable": true,
+      "store": false,
+      "string": "Tipo de decoración",
+      "type": "selection",
+      "ai": false,
+      "module": "mail"
+    },
+    "icon": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id.icon"
+      ],
+      "exportable": true,
+      "groupable": false,
+      "help": "Icono de Font Awesome, por ejemplo, fa-tasks",
+      "manual": false,
+      "name": "icon",
+      "readonly": true,
+      "related": "activity_type_id.icon",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": false,
+      "string": "Icono",
+      "translate": false,
+      "trim": true,
+      "type": "char",
+      "ai": false,
+      "module": "mail"
+    },
+    "activity_plan_id": {
+      "allow_hierachy_operators": false,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "activity_plan_id",
+      "readonly": false,
+      "relation": "mail.activity.plan",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Plan",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "activity_template_id": {
+      "allow_hierachy_operators": false,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "activity_template_id",
+      "readonly": false,
+      "relation": "mail.activity.plan.template",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Generado desde",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "summary": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "summary",
+      "readonly": false,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Resumen",
+      "translate": false,
+      "trim": true,
+      "type": "char",
+      "ai": false,
+      "module": "mail"
+    },
+    "note": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "note",
+      "readonly": false,
+      "required": false,
+      "sanitize": true,
+      "sanitize_attributes": true,
+      "sanitize_style": true,
+      "sanitize_tags": true,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Nota",
+      "strip_classes": false,
+      "strip_style": false,
+      "translate": false,
+      "type": "html",
+      "ai": false,
+      "module": "mail"
+    },
+    "date_deadline": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "date_deadline",
+      "readonly": false,
+      "required": true,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Fecha límite",
+      "type": "date",
+      "ai": false,
+      "module": "mail"
+    },
+    "date_done": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "active"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "date_done",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Fecha de finalización",
+      "type": "date",
+      "ai": false,
+      "module": "mail"
+    },
+    "feedback": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "feedback",
+      "readonly": false,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Retroalimentación",
+      "translate": false,
+      "type": "text",
+      "ai": false,
+      "module": "mail"
+    },
+    "automated": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "help": "Indica que esta actividad se creó automáticamente y no la creó un usuario.",
+      "manual": false,
+      "name": "automated",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Actividad automatizada",
+      "type": "boolean",
+      "ai": false,
+      "module": "mail"
+    },
+    "technical_usage": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "help": "Identificador técnico",
+      "manual": false,
+      "name": "technical_usage",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "selection": [
+        [
+          "none",
+          "No técnico"
+        ]
+      ],
+      "sortable": true,
+      "store": true,
+      "string": "Uso técnico",
+      "type": "selection",
+      "ai": false,
+      "module": "mail"
+    },
+    "attachment_ids": {
+      "allow_hierachy_operators": false,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "attachment_ids",
+      "readonly": false,
+      "relation": "ir.attachment",
+      "required": false,
+      "searchable": true,
+      "sortable": false,
+      "store": true,
+      "string": "Archivos adjuntos",
+      "type": "many2many",
+      "ai": false,
+      "module": "mail"
+    },
+    "user_id": {
+      "allow_hierachy_operators": true,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id"
+      ],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "user_id",
+      "readonly": false,
+      "relation": "res.users",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Asignada a",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "user_tz": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "user_id.tz"
+      ],
+      "exportable": true,
+      "groupable": true,
+      "help": "Al imprimir documentos y exportar e importar datos, los valores de fechas y horas se calculan con base en esta zona horaria.\nSi no ha configurado una, entonces se usa UTC (Tiempo universal coordinado).\nEn cualquier otro lugar, los valores de tiempo se calculan de acuerdo al desfase horario de su cliente web.",
+      "manual": false,
+      "name": "user_tz",
+      "readonly": true,
+      "related": "user_id.tz",
+      "required": false,
+      "searchable": true,
+      "selection": [
+        [
+          "Africa/Abidjan",
+          "África/Abiyán"
+        ],
+        [
+          "Africa/Accra",
+          "África/Acra"
+        ],
+        [
+          "Africa/Addis_Ababa",
+          "África/Adís_Ababa"
+        ],
+        [
+          "Africa/Algiers",
+          "África/Argel"
+        ],
+        [
+          "Africa/Asmara",
+          "África/Asmara"
+        ],
+        [
+          "Africa/Asmera",
+          "Africa/Asmera"
+        ],
+        [
+          "Africa/Bamako",
+          "África/Bamako"
+        ],
+        [
+          "Africa/Bangui",
+          "África/Bangui"
+        ],
+        [
+          "Africa/Banjul",
+          "África/Banjul"
+        ],
+        [
+          "Africa/Bissau",
+          "África/Bisáu"
+        ],
+        [
+          "Africa/Blantyre",
+          "África/Blantire"
+        ],
+        [
+          "Africa/Brazzaville",
+          "África/Brazzaville"
+        ],
+        [
+          "Africa/Bujumbura",
+          "África/Buyumbura"
+        ],
+        [
+          "Africa/Cairo",
+          "África/Cairo"
+        ],
+        [
+          "Africa/Casablanca",
+          "África/Casablanca"
+        ],
+        [
+          "Africa/Ceuta",
+          "África/Ceuta"
+        ],
+        [
+          "Africa/Conakry",
+          "África/Conakri"
+        ],
+        [
+          "Africa/Dakar",
+          "África/Dakar"
+        ],
+        [
+          "Africa/Dar_es_Salaam",
+          "África/Dar_es_Salaam"
+        ],
+        [
+          "Africa/Djibouti",
+          "África/Yibuti"
+        ],
+        [
+          "Africa/Douala",
+          "África/Duala"
+        ],
+        [
+          "Africa/El_Aaiun",
+          "África/El_ Aaiún"
+        ],
+        [
+          "Africa/Freetown",
+          "África/Freetown"
+        ],
+        [
+          "Africa/Gaborone",
+          "África/Gaborone"
+        ],
+        [
+          "Africa/Harare",
+          "África/Harare"
+        ],
+        [
+          "Africa/Johannesburg",
+          "África/Johannesburgo"
+        ],
+        [
+          "Africa/Juba",
+          "África/Yuba"
+        ],
+        [
+          "Africa/Kampala",
+          "África/Kampala"
+        ],
+        [
+          "Africa/Khartoum",
+          "África/Jartum"
+        ],
+        [
+          "Africa/Kigali",
+          "África/Kigali"
+        ],
+        [
+          "Africa/Kinshasa",
+          "África/Kinsasa"
+        ],
+        [
+          "Africa/Lagos",
+          "África/Lagos"
+        ],
+        [
+          "Africa/Libreville",
+          "África/Libreville"
+        ],
+        [
+          "Africa/Lome",
+          "África/Lomé"
+        ],
+        [
+          "Africa/Luanda",
+          "África/Luanda"
+        ],
+        [
+          "Africa/Lubumbashi",
+          "África/Lubumbashi"
+        ],
+        [
+          "Africa/Lusaka",
+          "África/Lusaka"
+        ],
+        [
+          "Africa/Malabo",
+          "África/Malabo"
+        ],
+        [
+          "Africa/Maputo",
+          "África/Maputo"
+        ],
+        [
+          "Africa/Maseru",
+          "África/Maseru"
+        ],
+        [
+          "Africa/Mbabane",
+          "África/Babane"
+        ],
+        [
+          "Africa/Mogadishu",
+          "África/Mogadiscio"
+        ],
+        [
+          "Africa/Monrovia",
+          "África/Monrovia"
+        ],
+        [
+          "Africa/Nairobi",
+          "África/Nairobi"
+        ],
+        [
+          "Africa/Ndjamena",
+          "África/Yamena"
+        ],
+        [
+          "Africa/Niamey",
+          "África/Niamey"
+        ],
+        [
+          "Africa/Nouakchott",
+          "África/Nuakchot"
+        ],
+        [
+          "Africa/Ouagadougou",
+          "África/Uagadugú"
+        ],
+        [
+          "Africa/Porto-Novo",
+          "África/Porto_Novo"
+        ],
+        [
+          "Africa/Sao_Tome",
+          "África/Santo_Tomé"
+        ],
+        [
+          "Africa/Timbuktu",
+          "África/Tombuctú"
+        ],
+        [
+          "Africa/Tripoli",
+          "África/Trípoli"
+        ],
+        [
+          "Africa/Tunis",
+          "África/Túnez"
+        ],
+        [
+          "Africa/Windhoek",
+          "África/Windhoek"
+        ],
+        [
+          "America/Adak",
+          "América/Adak"
+        ],
+        [
+          "America/Anchorage",
+          "América/Anchorage"
+        ],
+        [
+          "America/Anguilla",
+          "América/Anguilla"
+        ],
+        [
+          "America/Antigua",
+          "América/Antigua"
+        ],
+        [
+          "America/Araguaina",
+          "América/Araguaína"
+        ],
+        [
+          "America/Argentina/Buenos_Aires",
+          "América/Argentina/Buenos_Aires"
+        ],
+        [
+          "America/Argentina/Catamarca",
+          "América/Argentina/Catamarca"
+        ],
+        [
+          "America/Argentina/ComodRivadavia",
+          "America/Argentina/ComodRivadavia"
+        ],
+        [
+          "America/Argentina/Cordoba",
+          "América/Argentina/Cordoba"
+        ],
+        [
+          "America/Argentina/Jujuy",
+          "América/Argentina/Jujuy"
+        ],
+        [
+          "America/Argentina/La_Rioja",
+          "América/Argentina/La_Rioja"
+        ],
+        [
+          "America/Argentina/Mendoza",
+          "América/Argentina/Mendoza"
+        ],
+        [
+          "America/Argentina/Rio_Gallegos",
+          "América/Argentina/Rio_Gallegos"
+        ],
+        [
+          "America/Argentina/Salta",
+          "América/Argentina/Salta"
+        ],
+        [
+          "America/Argentina/San_Juan",
+          "América/Argentina/San_Juan"
+        ],
+        [
+          "America/Argentina/San_Luis",
+          "América/Argentina/San_Luis"
+        ],
+        [
+          "America/Argentina/Tucuman",
+          "América/Argentina/Tucuman"
+        ],
+        [
+          "America/Argentina/Ushuaia",
+          "América/Argentina/Ushuaia"
+        ],
+        [
+          "America/Aruba",
+          "América/Aruba"
+        ],
+        [
+          "America/Asuncion",
+          "América/Asuncion"
+        ],
+        [
+          "America/Atikokan",
+          "América/Atikokan"
+        ],
+        [
+          "America/Atka",
+          "América/Atka"
+        ],
+        [
+          "America/Bahia",
+          "América/Bahia"
+        ],
+        [
+          "America/Bahia_Banderas",
+          "América/Bahia_Banderas"
+        ],
+        [
+          "America/Barbados",
+          "América/Barbados"
+        ],
+        [
+          "America/Belem",
+          "América/Belem"
+        ],
+        [
+          "America/Belize",
+          "América/Belize"
+        ],
+        [
+          "America/Blanc-Sablon",
+          "América/Blanc-Sablon"
+        ],
+        [
+          "America/Boa_Vista",
+          "América/Boa_Vista"
+        ],
+        [
+          "America/Bogota",
+          "América/Bogotá"
+        ],
+        [
+          "America/Boise",
+          "América/Boise"
+        ],
+        [
+          "America/Buenos_Aires",
+          "America/Buenos_Aires"
+        ],
+        [
+          "America/Cambridge_Bay",
+          "América/Cambridge_Bay"
+        ],
+        [
+          "America/Campo_Grande",
+          "América/Campo_Grande"
+        ],
+        [
+          "America/Cancun",
+          "América/Cancún"
+        ],
+        [
+          "America/Caracas",
+          "América/Caracas"
+        ],
+        [
+          "America/Catamarca",
+          "America/Catamarca"
+        ],
+        [
+          "America/Cayenne",
+          "América/Cayenne"
+        ],
+        [
+          "America/Cayman",
+          "América/Caimán"
+        ],
+        [
+          "America/Chicago",
+          "América/Chicago"
+        ],
+        [
+          "America/Chihuahua",
+          "América/Chihuahua"
+        ],
+        [
+          "America/Ciudad_Juarez",
+          "América/Ciudad_Juárez"
+        ],
+        [
+          "America/Coral_Harbour",
+          "América/Coral_Harbour"
+        ],
+        [
+          "America/Cordoba",
+          "America/Cordoba"
+        ],
+        [
+          "America/Costa_Rica",
+          "América/Costa_Rica"
+        ],
+        [
+          "America/Coyhaique",
+          "América/Coyhaique"
+        ],
+        [
+          "America/Creston",
+          "América/Creston"
+        ],
+        [
+          "America/Cuiaba",
+          "América/Cuiaba"
+        ],
+        [
+          "America/Curacao",
+          "América/Curacao"
+        ],
+        [
+          "America/Danmarkshavn",
+          "América/Danmarkshavn"
+        ],
+        [
+          "America/Dawson",
+          "América/Dawson"
+        ],
+        [
+          "America/Dawson_Creek",
+          "América/Dawson_Creek"
+        ],
+        [
+          "America/Denver",
+          "América/Denver"
+        ],
+        [
+          "America/Detroit",
+          "América/Detroit"
+        ],
+        [
+          "America/Dominica",
+          "América/Dominica"
+        ],
+        [
+          "America/Edmonton",
+          "América/Edmonton"
+        ],
+        [
+          "America/Eirunepe",
+          "América/Eirunepe"
+        ],
+        [
+          "America/El_Salvador",
+          "América/El_Salvador"
+        ],
+        [
+          "America/Ensenada",
+          "América/Ensenada"
+        ],
+        [
+          "America/Fort_Nelson",
+          "América/Fort_Nelson"
+        ],
+        [
+          "America/Fort_Wayne",
+          "America/Fort_Wayne"
+        ],
+        [
+          "America/Fortaleza",
+          "América/Fortaleza"
+        ],
+        [
+          "America/Glace_Bay",
+          "América/Glace_Bay"
+        ],
+        [
+          "America/Godthab",
+          "America/Godthab"
+        ],
+        [
+          "America/Goose_Bay",
+          "América/Goose_Bay"
+        ],
+        [
+          "America/Grand_Turk",
+          "América/Grand_Turk"
+        ],
+        [
+          "America/Grenada",
+          "América/Grenada"
+        ],
+        [
+          "America/Guadeloupe",
+          "América/Guadalupe"
+        ],
+        [
+          "America/Guatemala",
+          "América/Guatemala"
+        ],
+        [
+          "America/Guayaquil",
+          "América/Guayaquil"
+        ],
+        [
+          "America/Guyana",
+          "América/Guyana"
+        ],
+        [
+          "America/Halifax",
+          "América/Halifax"
+        ],
+        [
+          "America/Havana",
+          "América/Havana"
+        ],
+        [
+          "America/Hermosillo",
+          "América/Hermosillo"
+        ],
+        [
+          "America/Indiana/Indianapolis",
+          "América/Indiana/Indianápolis"
+        ],
+        [
+          "America/Indiana/Knox",
+          "América/Indiana/Knox"
+        ],
+        [
+          "America/Indiana/Marengo",
+          "América/Indiana/Marengo"
+        ],
+        [
+          "America/Indiana/Petersburg",
+          "América/Indiana/Petersburg"
+        ],
+        [
+          "America/Indiana/Tell_City",
+          "América/Indiana/Tell_City"
+        ],
+        [
+          "America/Indiana/Vevay",
+          "América/Indiana/Vevay"
+        ],
+        [
+          "America/Indiana/Vincennes",
+          "América/Indiana/Vincennes"
+        ],
+        [
+          "America/Indiana/Winamac",
+          "América/Indiana/Winamac"
+        ],
+        [
+          "America/Indianapolis",
+          "America/Indianapolis"
+        ],
+        [
+          "America/Inuvik",
+          "América/Inuvik"
+        ],
+        [
+          "America/Iqaluit",
+          "América/Iqaluit"
+        ],
+        [
+          "America/Jamaica",
+          "América/Jamaica"
+        ],
+        [
+          "America/Jujuy",
+          "America/Jujuy"
+        ],
+        [
+          "America/Juneau",
+          "América/Juneau"
+        ],
+        [
+          "America/Kentucky/Louisville",
+          "América/Kentucky/Louisville"
+        ],
+        [
+          "America/Kentucky/Monticello",
+          "América/Kentucky/Monticello"
+        ],
+        [
+          "America/Knox_IN",
+          "America/Knox_IN"
+        ],
+        [
+          "America/Kralendijk",
+          "América/Kralendijk"
+        ],
+        [
+          "America/La_Paz",
+          "América/La_Paz"
+        ],
+        [
+          "America/Lima",
+          "América/Lima"
+        ],
+        [
+          "America/Los_Angeles",
+          "América/Los_Angeles"
+        ],
+        [
+          "America/Louisville",
+          "America/Louisville"
+        ],
+        [
+          "America/Lower_Princes",
+          "América/Lower_Princes"
+        ],
+        [
+          "America/Maceio",
+          "América/Maceio"
+        ],
+        [
+          "America/Managua",
+          "América/Managua"
+        ],
+        [
+          "America/Manaus",
+          "América/Manaus"
+        ],
+        [
+          "America/Marigot",
+          "América/Marigot"
+        ],
+        [
+          "America/Martinique",
+          "América/Martinique"
+        ],
+        [
+          "America/Matamoros",
+          "América/Matamoros"
+        ],
+        [
+          "America/Mazatlan",
+          "América/Mazatlán"
+        ],
+        [
+          "America/Mendoza",
+          "America/Mendoza"
+        ],
+        [
+          "America/Menominee",
+          "América/Menominee"
+        ],
+        [
+          "America/Merida",
+          "América/Mérida"
+        ],
+        [
+          "America/Metlakatla",
+          "América/Metlakatla"
+        ],
+        [
+          "America/Mexico_City",
+          "América/Ciudad_de_México"
+        ],
+        [
+          "America/Miquelon",
+          "América/Miquelón"
+        ],
+        [
+          "America/Moncton",
+          "América/Moncton"
+        ],
+        [
+          "America/Monterrey",
+          "América/Monterrey"
+        ],
+        [
+          "America/Montevideo",
+          "América/Montevideo"
+        ],
+        [
+          "America/Montreal",
+          "América/Montreal"
+        ],
+        [
+          "America/Montserrat",
+          "América/Montserrat"
+        ],
+        [
+          "America/Nassau",
+          "América/Nassau"
+        ],
+        [
+          "America/New_York",
+          "América/Nueva_York"
+        ],
+        [
+          "America/Nipigon",
+          "América/Nipigon"
+        ],
+        [
+          "America/Nome",
+          "América/Nome"
+        ],
+        [
+          "America/Noronha",
+          "América/Noronha"
+        ],
+        [
+          "America/North_Dakota/Beulah",
+          "América/Dakota_del_Norte/Beulah"
+        ],
+        [
+          "America/North_Dakota/Center",
+          "América/Dakota_del_Norte/Center"
+        ],
+        [
+          "America/North_Dakota/New_Salem",
+          "América/Dakota_del_Norte/New_Salem"
+        ],
+        [
+          "America/Nuuk",
+          "América/Nuuk"
+        ],
+        [
+          "America/Ojinaga",
+          "América/Ojinaga"
+        ],
+        [
+          "America/Panama",
+          "América/Panamá"
+        ],
+        [
+          "America/Pangnirtung",
+          "América/Pangnirtung"
+        ],
+        [
+          "America/Paramaribo",
+          "América/Paramaribo"
+        ],
+        [
+          "America/Phoenix",
+          "América/Fénix"
+        ],
+        [
+          "America/Port-au-Prince",
+          "América/Puerto_Príncipe"
+        ],
+        [
+          "America/Port_of_Spain",
+          "América/Puerto_España"
+        ],
+        [
+          "America/Porto_Acre",
+          "América/Porto_Acre"
+        ],
+        [
+          "America/Porto_Velho",
+          "América/Porto_Velho"
+        ],
+        [
+          "America/Puerto_Rico",
+          "América/Puerto_Rico"
+        ],
+        [
+          "America/Punta_Arenas",
+          "América/Punta_Arenas"
+        ],
+        [
+          "America/Rainy_River",
+          "América/Rainy_River"
+        ],
+        [
+          "America/Rankin_Inlet",
+          "América/Rankin_Inlet"
+        ],
+        [
+          "America/Recife",
+          "América/Recife"
+        ],
+        [
+          "America/Regina",
+          "América/Regina"
+        ],
+        [
+          "America/Resolute",
+          "América/Resolute"
+        ],
+        [
+          "America/Rio_Branco",
+          "América/Rio_Branco"
+        ],
+        [
+          "America/Rosario",
+          "America/Rosario"
+        ],
+        [
+          "America/Santa_Isabel",
+          "América/Santa_Isabel"
+        ],
+        [
+          "America/Santarem",
+          "América/Santarem"
+        ],
+        [
+          "America/Santiago",
+          "América/Santiago"
+        ],
+        [
+          "America/Santo_Domingo",
+          "América/Santo_Domingo"
+        ],
+        [
+          "America/Sao_Paulo",
+          "América/Sao_Paulo"
+        ],
+        [
+          "America/Scoresbysund",
+          "América/Scoresbysund"
+        ],
+        [
+          "America/Shiprock",
+          "América/Shiprock"
+        ],
+        [
+          "America/Sitka",
+          "América/Sitka"
+        ],
+        [
+          "America/St_Barthelemy",
+          "América/San_Bartolomé"
+        ],
+        [
+          "America/St_Johns",
+          "América/St_Johns"
+        ],
+        [
+          "America/St_Kitts",
+          "América/St_Kitts"
+        ],
+        [
+          "America/St_Lucia",
+          "América/St_Lucia"
+        ],
+        [
+          "America/St_Thomas",
+          "América/Santo_Tomás"
+        ],
+        [
+          "America/St_Vincent",
+          "América/St_Vincent"
+        ],
+        [
+          "America/Swift_Current",
+          "América/Swift_Current"
+        ],
+        [
+          "America/Tegucigalpa",
+          "América/Tegucigalpa"
+        ],
+        [
+          "America/Thule",
+          "América/Thule"
+        ],
+        [
+          "America/Thunder_Bay",
+          "América/Thunder_Bay"
+        ],
+        [
+          "America/Tijuana",
+          "América/Tijuana"
+        ],
+        [
+          "America/Toronto",
+          "América/Toronto"
+        ],
+        [
+          "America/Tortola",
+          "América/Tortola"
+        ],
+        [
+          "America/Vancouver",
+          "América/Vancouver"
+        ],
+        [
+          "America/Virgin",
+          "América/Virgin"
+        ],
+        [
+          "America/Whitehorse",
+          "América/Whitehorse"
+        ],
+        [
+          "America/Winnipeg",
+          "América/Winnipeg"
+        ],
+        [
+          "America/Yakutat",
+          "América/Yakutat"
+        ],
+        [
+          "America/Yellowknife",
+          "América/Yellowknife"
+        ],
+        [
+          "Antarctica/Casey",
+          "Antártida/Casey"
+        ],
+        [
+          "Antarctica/Davis",
+          "Antártida/Davis"
+        ],
+        [
+          "Antarctica/DumontDUrville",
+          "Antártida/DumontDUrville"
+        ],
+        [
+          "Antarctica/Macquarie",
+          "Antártida/Macquarie"
+        ],
+        [
+          "Antarctica/Mawson",
+          "Antártida/Mawson"
+        ],
+        [
+          "Antarctica/McMurdo",
+          "Antártida/McMurdo"
+        ],
+        [
+          "Antarctica/Palmer",
+          "Antártida/Palmer"
+        ],
+        [
+          "Antarctica/Rothera",
+          "Antártida/Rothera"
+        ],
+        [
+          "Antarctica/South_Pole",
+          "Antarctica/South_Pole"
+        ],
+        [
+          "Antarctica/Syowa",
+          "Antártida/Syowa"
+        ],
+        [
+          "Antarctica/Troll",
+          "Antártida/Troll"
+        ],
+        [
+          "Antarctica/Vostok",
+          "Antártida/Vostok"
+        ],
+        [
+          "Arctic/Longyearbyen",
+          "Antártida/Longyearbyen"
+        ],
+        [
+          "Asia/Aden",
+          "Asia/Adén"
+        ],
+        [
+          "Asia/Almaty",
+          "Asia/Almaty"
+        ],
+        [
+          "Asia/Amman",
+          "Asia/Amman"
+        ],
+        [
+          "Asia/Anadyr",
+          "Asia/Anadyr"
+        ],
+        [
+          "Asia/Aqtau",
+          "Asia/Aktau"
+        ],
+        [
+          "Asia/Aqtobe",
+          "Asia/Aktobé"
+        ],
+        [
+          "Asia/Ashgabat",
+          "Asia/Asjabad"
+        ],
+        [
+          "Asia/Ashkhabad",
+          "Asia/Ashkhabad"
+        ],
+        [
+          "Asia/Atyrau",
+          "Asia/Atirau"
+        ],
+        [
+          "Asia/Baghdad",
+          "Asia/Bagdad"
+        ],
+        [
+          "Asia/Bahrain",
+          "Asia/Baréin"
+        ],
+        [
+          "Asia/Baku",
+          "Asia/Bakú"
+        ],
+        [
+          "Asia/Bangkok",
+          "Asia/Bangkok"
+        ],
+        [
+          "Asia/Barnaul",
+          "Asia/Barnaúl"
+        ],
+        [
+          "Asia/Beirut",
+          "Asia/Beirut"
+        ],
+        [
+          "Asia/Bishkek",
+          "Asia/Biskek"
+        ],
+        [
+          "Asia/Brunei",
+          "Asia/Brunéi"
+        ],
+        [
+          "Asia/Calcutta",
+          "Asia/Calcutta"
+        ],
+        [
+          "Asia/Chita",
+          "Asia/Chitá"
+        ],
+        [
+          "Asia/Choibalsan",
+          "Asia/Choibalsan"
+        ],
+        [
+          "Asia/Chongqing",
+          "Asia/Chongqing"
+        ],
+        [
+          "Asia/Chungking",
+          "Asia/Chungking"
+        ],
+        [
+          "Asia/Colombo",
+          "Asia/Colombo"
+        ],
+        [
+          "Asia/Dacca",
+          "Asia/Dacca"
+        ],
+        [
+          "Asia/Damascus",
+          "Asia/Damasco"
+        ],
+        [
+          "Asia/Dhaka",
+          "Asia/Daca"
+        ],
+        [
+          "Asia/Dili",
+          "Asia/Dili"
+        ],
+        [
+          "Asia/Dubai",
+          "Asia/Dubái"
+        ],
+        [
+          "Asia/Dushanbe",
+          "Asia/Dusambé"
+        ],
+        [
+          "Asia/Famagusta",
+          "Asia/Famagusta"
+        ],
+        [
+          "Asia/Gaza",
+          "Asia/Gaza"
+        ],
+        [
+          "Asia/Harbin",
+          "Asia/Harbin"
+        ],
+        [
+          "Asia/Hebron",
+          "Asia/Hebrón"
+        ],
+        [
+          "Asia/Ho_Chi_Minh",
+          "Asia/Ho_Chi_Minh"
+        ],
+        [
+          "Asia/Hong_Kong",
+          "Asia/Hong_Kong"
+        ],
+        [
+          "Asia/Hovd",
+          "Asia/Hovd"
+        ],
+        [
+          "Asia/Irkutsk",
+          "Asia/Irkutsk"
+        ],
+        [
+          "Asia/Istanbul",
+          "Asia/Estambul"
+        ],
+        [
+          "Asia/Jakarta",
+          "Asia/Yakarta"
+        ],
+        [
+          "Asia/Jayapura",
+          "Asia/Jayapura"
+        ],
+        [
+          "Asia/Jerusalem",
+          "Asia/Jerusalén"
+        ],
+        [
+          "Asia/Kabul",
+          "Asia/Kabul"
+        ],
+        [
+          "Asia/Kamchatka",
+          "Asia/Kamchatka"
+        ],
+        [
+          "Asia/Karachi",
+          "Asia/Karachi"
+        ],
+        [
+          "Asia/Kashgar",
+          "Asia/Kashgar"
+        ],
+        [
+          "Asia/Kathmandu",
+          "Asia/Kathmandu"
+        ],
+        [
+          "Asia/Katmandu",
+          "Asia/Katmandu"
+        ],
+        [
+          "Asia/Khandyga",
+          "Asia/Jándyga"
+        ],
+        [
+          "Asia/Kolkata",
+          "Asia/Kolkata"
+        ],
+        [
+          "Asia/Krasnoyarsk",
+          "Asia/Krasnoyarsk"
+        ],
+        [
+          "Asia/Kuala_Lumpur",
+          "Asia/Kuala_Lumpur"
+        ],
+        [
+          "Asia/Kuching",
+          "Asia/Kuching"
+        ],
+        [
+          "Asia/Kuwait",
+          "Asia/Kuwait"
+        ],
+        [
+          "Asia/Macao",
+          "Asia/Macao"
+        ],
+        [
+          "Asia/Macau",
+          "Asia/Macau"
+        ],
+        [
+          "Asia/Magadan",
+          "Asia/Magadán"
+        ],
+        [
+          "Asia/Makassar",
+          "Asia/Macasar"
+        ],
+        [
+          "Asia/Manila",
+          "Asia/Manila"
+        ],
+        [
+          "Asia/Muscat",
+          "Asia/Muscate"
+        ],
+        [
+          "Asia/Nicosia",
+          "Asia/Nicosia"
+        ],
+        [
+          "Asia/Novokuznetsk",
+          "Asia/Novokuznetsk"
+        ],
+        [
+          "Asia/Novosibirsk",
+          "Asia/Novosibirsk"
+        ],
+        [
+          "Asia/Omsk",
+          "Asia/Omsk"
+        ],
+        [
+          "Asia/Oral",
+          "Asia/Oral"
+        ],
+        [
+          "Asia/Phnom_Penh",
+          "Asia/Nom_Pen"
+        ],
+        [
+          "Asia/Pontianak",
+          "Asia/Pontianak"
+        ],
+        [
+          "Asia/Pyongyang",
+          "Asia/Piongyang"
+        ],
+        [
+          "Asia/Qatar",
+          "Asia/Catar"
+        ],
+        [
+          "Asia/Qostanay",
+          "Asia/Kostanái"
+        ],
+        [
+          "Asia/Qyzylorda",
+          "Asia/Kyzylorda"
+        ],
+        [
+          "Asia/Rangoon",
+          "Asia/Rangoon"
+        ],
+        [
+          "Asia/Riyadh",
+          "Asia/Riad"
+        ],
+        [
+          "Asia/Saigon",
+          "Asia/Saigon"
+        ],
+        [
+          "Asia/Sakhalin",
+          "Asia/Isla_de_Sajalín"
+        ],
+        [
+          "Asia/Samarkand",
+          "Asia/Samarcanda"
+        ],
+        [
+          "Asia/Seoul",
+          "Asia/Seúl"
+        ],
+        [
+          "Asia/Shanghai",
+          "Asia/Shanghái"
+        ],
+        [
+          "Asia/Singapore",
+          "Asia/Singapur"
+        ],
+        [
+          "Asia/Srednekolymsk",
+          "Asia/Srednekolimsk"
+        ],
+        [
+          "Asia/Taipei",
+          "Asia/Taipéi"
+        ],
+        [
+          "Asia/Tashkent",
+          "Asia/Taskent"
+        ],
+        [
+          "Asia/Tbilisi",
+          "Asia/Tiflis"
+        ],
+        [
+          "Asia/Tehran",
+          "Asia/Teherán"
+        ],
+        [
+          "Asia/Tel_Aviv",
+          "Asia/Tel_Aviv"
+        ],
+        [
+          "Asia/Thimbu",
+          "Asia/Thimbu"
+        ],
+        [
+          "Asia/Thimphu",
+          "Asia/Timbu"
+        ],
+        [
+          "Asia/Tokyo",
+          "Asia/Tokio"
+        ],
+        [
+          "Asia/Tomsk",
+          "Asia/Tomsk"
+        ],
+        [
+          "Asia/Ujung_Pandang",
+          "Asia/Ujung_Pandang"
+        ],
+        [
+          "Asia/Ulaanbaatar",
+          "Asia/Ulaanbaatar"
+        ],
+        [
+          "Asia/Ulan_Bator",
+          "Asia/Ulan_Bator"
+        ],
+        [
+          "Asia/Urumqi",
+          "Asia/Urumqi"
+        ],
+        [
+          "Asia/Ust-Nera",
+          "Asia/Ust-Nera"
+        ],
+        [
+          "Asia/Vientiane",
+          "Asia/Vientián"
+        ],
+        [
+          "Asia/Vladivostok",
+          "Asia/Vladivostok"
+        ],
+        [
+          "Asia/Yakutsk",
+          "Asia/Yakutsk"
+        ],
+        [
+          "Asia/Yangon",
+          "Asia/Rangún"
+        ],
+        [
+          "Asia/Yekaterinburg",
+          "Asia/Ekaterimburgo"
+        ],
+        [
+          "Asia/Yerevan",
+          "Asia/Ereván"
+        ],
+        [
+          "Atlantic/Azores",
+          "Atlántico/Azores"
+        ],
+        [
+          "Atlantic/Bermuda",
+          "Atlántico/Bermudas"
+        ],
+        [
+          "Atlantic/Canary",
+          "Atlántico/Canarias"
+        ],
+        [
+          "Atlantic/Cape_Verde",
+          "Atlántico/Cabo_Verde"
+        ],
+        [
+          "Atlantic/Faeroe",
+          "Atlantic/Faeroe"
+        ],
+        [
+          "Atlantic/Faroe",
+          "Atlántico/Feroe"
+        ],
+        [
+          "Atlantic/Jan_Mayen",
+          "Atlántico/Jan_Mayen"
+        ],
+        [
+          "Atlantic/Madeira",
+          "Atlántico/Madeira"
+        ],
+        [
+          "Atlantic/Reykjavik",
+          "Atlántico/Reikiavik"
+        ],
+        [
+          "Atlantic/South_Georgia",
+          "Atlántico/Georgia_del_Sur"
+        ],
+        [
+          "Atlantic/St_Helena",
+          "Atlántico/Isla_Santa_Elena"
+        ],
+        [
+          "Atlantic/Stanley",
+          "Atlántico/Stanley"
+        ],
+        [
+          "Australia/ACT",
+          "Australia/ACT"
+        ],
+        [
+          "Australia/Adelaide",
+          "Australia/Adelaida"
+        ],
+        [
+          "Australia/Brisbane",
+          "Australia/Brisbane"
+        ],
+        [
+          "Australia/Broken_Hill",
+          "Australia/Broken_Hill"
+        ],
+        [
+          "Australia/Canberra",
+          "Australia/Canberra"
+        ],
+        [
+          "Australia/Currie",
+          "Australia/Currie"
+        ],
+        [
+          "Australia/Darwin",
+          "Australia/Darwin"
+        ],
+        [
+          "Australia/Eucla",
+          "Australia/Eucla"
+        ],
+        [
+          "Australia/Hobart",
+          "Australia/Hobart"
+        ],
+        [
+          "Australia/LHI",
+          "Australia/LHI"
+        ],
+        [
+          "Australia/Lindeman",
+          "Australia/Lindeman"
+        ],
+        [
+          "Australia/Lord_Howe",
+          "Australia/Lord_Howe"
+        ],
+        [
+          "Australia/Melbourne",
+          "Australia/Melbourne"
+        ],
+        [
+          "Australia/NSW",
+          "Australia/NSW"
+        ],
+        [
+          "Australia/North",
+          "Australia/North"
+        ],
+        [
+          "Australia/Perth",
+          "Australia/Perth"
+        ],
+        [
+          "Australia/Queensland",
+          "Australia/Queensland"
+        ],
+        [
+          "Australia/South",
+          "Australia/South"
+        ],
+        [
+          "Australia/Sydney",
+          "Australia/Sídney"
+        ],
+        [
+          "Australia/Tasmania",
+          "Australia/Tasmania"
+        ],
+        [
+          "Australia/Victoria",
+          "Australia/Victoria"
+        ],
+        [
+          "Australia/West",
+          "Australia/West"
+        ],
+        [
+          "Australia/Yancowinna",
+          "Australia/Yancowinna"
+        ],
+        [
+          "Brazil/Acre",
+          "Brazil/Acre"
+        ],
+        [
+          "Brazil/DeNoronha",
+          "Brazil/DeNoronha"
+        ],
+        [
+          "Brazil/East",
+          "Brazil/East"
+        ],
+        [
+          "Brazil/West",
+          "Brazil/West"
+        ],
+        [
+          "CET",
+          "CET"
+        ],
+        [
+          "CST6CDT",
+          "CST6CDT"
+        ],
+        [
+          "Canada/Atlantic",
+          "Canada/Atlantic"
+        ],
+        [
+          "Canada/Central",
+          "Canada/Central"
+        ],
+        [
+          "Canada/Eastern",
+          "Canada/Eastern"
+        ],
+        [
+          "Canada/Mountain",
+          "Canada/Mountain"
+        ],
+        [
+          "Canada/Newfoundland",
+          "Canada/Newfoundland"
+        ],
+        [
+          "Canada/Pacific",
+          "Canada/Pacific"
+        ],
+        [
+          "Canada/Saskatchewan",
+          "Canada/Saskatchewan"
+        ],
+        [
+          "Canada/Yukon",
+          "Canada/Yukon"
+        ],
+        [
+          "Chile/Continental",
+          "Chile/Continental"
+        ],
+        [
+          "Chile/EasterIsland",
+          "Chile/EasterIsland"
+        ],
+        [
+          "Cuba",
+          "Cuba"
+        ],
+        [
+          "EET",
+          "EET"
+        ],
+        [
+          "EST",
+          "EST"
+        ],
+        [
+          "EST5EDT",
+          "EST5EDT"
+        ],
+        [
+          "Egypt",
+          "Egypt"
+        ],
+        [
+          "Eire",
+          "Eire"
+        ],
+        [
+          "Europe/Amsterdam",
+          "Europa/Ámsterdam"
+        ],
+        [
+          "Europe/Andorra",
+          "Europa/Andorra"
+        ],
+        [
+          "Europe/Astrakhan",
+          "Europa/Astracán"
+        ],
+        [
+          "Europe/Athens",
+          "Europa/Atenas"
+        ],
+        [
+          "Europe/Belfast",
+          "Europa/Belfast"
+        ],
+        [
+          "Europe/Belgrade",
+          "Europa/Belgrado"
+        ],
+        [
+          "Europe/Berlin",
+          "Europa/Berlín"
+        ],
+        [
+          "Europe/Bratislava",
+          "Europa/Bratislava"
+        ],
+        [
+          "Europe/Brussels",
+          "Europa/Bruselas"
+        ],
+        [
+          "Europe/Bucharest",
+          "Europa/Bucarest"
+        ],
+        [
+          "Europe/Budapest",
+          "Europa/Budapest"
+        ],
+        [
+          "Europe/Busingen",
+          "Europa/Büsingen"
+        ],
+        [
+          "Europe/Chisinau",
+          "Europa/Chisináu"
+        ],
+        [
+          "Europe/Copenhagen",
+          "Europa/Copenhague"
+        ],
+        [
+          "Europe/Dublin",
+          "Europa/Dublín"
+        ],
+        [
+          "Europe/Gibraltar",
+          "Europa/Gibraltar"
+        ],
+        [
+          "Europe/Guernsey",
+          "Europa/Guernsey"
+        ],
+        [
+          "Europe/Helsinki",
+          "Europa/Helsinki"
+        ],
+        [
+          "Europe/Isle_of_Man",
+          "Europa/Isla_de_Man"
+        ],
+        [
+          "Europe/Istanbul",
+          "Europa/Estambul"
+        ],
+        [
+          "Europe/Jersey",
+          "Europa/Jersey"
+        ],
+        [
+          "Europe/Kaliningrad",
+          "Europa/Kaliningrado"
+        ],
+        [
+          "Europe/Kiev",
+          "Europe/Kiev"
+        ],
+        [
+          "Europe/Kirov",
+          "Europa/Kírov"
+        ],
+        [
+          "Europe/Kyiv",
+          "Europa/Kiew"
+        ],
+        [
+          "Europe/Lisbon",
+          "Europa/Lisboa"
+        ],
+        [
+          "Europe/Ljubljana",
+          "Europa/Liubliana"
+        ],
+        [
+          "Europe/London",
+          "Europa/Londres"
+        ],
+        [
+          "Europe/Luxembourg",
+          "Europa/Luxemburgo"
+        ],
+        [
+          "Europe/Madrid",
+          "Europa/Madrid"
+        ],
+        [
+          "Europe/Malta",
+          "Europa/Malta"
+        ],
+        [
+          "Europe/Mariehamn",
+          "Europa/Mariehamn"
+        ],
+        [
+          "Europe/Minsk",
+          "Europa/Minsk"
+        ],
+        [
+          "Europe/Monaco",
+          "Europa/Mónaco"
+        ],
+        [
+          "Europe/Moscow",
+          "Europa/Moscú"
+        ],
+        [
+          "Europe/Nicosia",
+          "Europa/Nicosia"
+        ],
+        [
+          "Europe/Oslo",
+          "Europa/Oslo"
+        ],
+        [
+          "Europe/Paris",
+          "Europa/París"
+        ],
+        [
+          "Europe/Podgorica",
+          "Europa/Podgorica"
+        ],
+        [
+          "Europe/Prague",
+          "Europa/Praga"
+        ],
+        [
+          "Europe/Riga",
+          "Europa/Riga"
+        ],
+        [
+          "Europe/Rome",
+          "Europa/Roma"
+        ],
+        [
+          "Europe/Samara",
+          "Europa/Samara"
+        ],
+        [
+          "Europe/San_Marino",
+          "Europa/San_Marino"
+        ],
+        [
+          "Europe/Sarajevo",
+          "Europa/Sarajevo"
+        ],
+        [
+          "Europe/Saratov",
+          "Europa/Sarátov"
+        ],
+        [
+          "Europe/Simferopol",
+          "Europa/Simferópol"
+        ],
+        [
+          "Europe/Skopje",
+          "Europa/Skopie"
+        ],
+        [
+          "Europe/Sofia",
+          "Europa/Sofía"
+        ],
+        [
+          "Europe/Stockholm",
+          "Europa/Estocolmo"
+        ],
+        [
+          "Europe/Tallinn",
+          "Europa/Tallin"
+        ],
+        [
+          "Europe/Tirane",
+          "Europa/Tirana"
+        ],
+        [
+          "Europe/Tiraspol",
+          "Europa/Tiráspol"
+        ],
+        [
+          "Europe/Ulyanovsk",
+          "Europa/Uliánovsk"
+        ],
+        [
+          "Europe/Uzhgorod",
+          "Europe/Uzhgorod"
+        ],
+        [
+          "Europe/Vaduz",
+          "Europa/Vaduz"
+        ],
+        [
+          "Europe/Vatican",
+          "Europa/Vaticano"
+        ],
+        [
+          "Europe/Vienna",
+          "Europa/Viena"
+        ],
+        [
+          "Europe/Vilnius",
+          "Europa/Vilna"
+        ],
+        [
+          "Europe/Volgograd",
+          "Europa/Volgogrado"
+        ],
+        [
+          "Europe/Warsaw",
+          "Europa/Varsovia"
+        ],
+        [
+          "Europe/Zagreb",
+          "Europa/Zagreb"
+        ],
+        [
+          "Europe/Zaporozhye",
+          "Europe/Zaporozhye"
+        ],
+        [
+          "Europe/Zurich",
+          "Europa/Zúrich"
+        ],
+        [
+          "GB",
+          "GB"
+        ],
+        [
+          "GB-Eire",
+          "GB-Eire"
+        ],
+        [
+          "GMT",
+          "GMT"
+        ],
+        [
+          "GMT+0",
+          "GMT+0"
+        ],
+        [
+          "GMT-0",
+          "GMT-0"
+        ],
+        [
+          "GMT0",
+          "GMT0"
+        ],
+        [
+          "Greenwich",
+          "Greenwich"
+        ],
+        [
+          "HST",
+          "HST"
+        ],
+        [
+          "Hongkong",
+          "Hongkong"
+        ],
+        [
+          "Iceland",
+          "Iceland"
+        ],
+        [
+          "Indian/Antananarivo",
+          "Índico/Antananarivo"
+        ],
+        [
+          "Indian/Chagos",
+          "Índico/Chagos"
+        ],
+        [
+          "Indian/Christmas",
+          "Índico/Islas_Navidad"
+        ],
+        [
+          "Indian/Cocos",
+          "Índico/Cocos"
+        ],
+        [
+          "Indian/Comoro",
+          "Índico/Comoro"
+        ],
+        [
+          "Indian/Kerguelen",
+          "Índico/Kerguelen"
+        ],
+        [
+          "Indian/Mahe",
+          "Índico/Mahé"
+        ],
+        [
+          "Indian/Maldives",
+          "Índico/Maldivas"
+        ],
+        [
+          "Indian/Mauritius",
+          "Índico/Mauricio"
+        ],
+        [
+          "Indian/Mayotte",
+          "Índico/Mayotte"
+        ],
+        [
+          "Indian/Reunion",
+          "Índico/Reunión"
+        ],
+        [
+          "Iran",
+          "Iran"
+        ],
+        [
+          "Israel",
+          "Israel"
+        ],
+        [
+          "Jamaica",
+          "Jamaica"
+        ],
+        [
+          "Japan",
+          "Japan"
+        ],
+        [
+          "Kwajalein",
+          "Kwajalein"
+        ],
+        [
+          "Libya",
+          "Libya"
+        ],
+        [
+          "MET",
+          "MET"
+        ],
+        [
+          "MST",
+          "MST"
+        ],
+        [
+          "MST7MDT",
+          "MST7MDT"
+        ],
+        [
+          "Mexico/BajaNorte",
+          "Mexico/BajaNorte"
+        ],
+        [
+          "Mexico/BajaSur",
+          "Mexico/BajaSur"
+        ],
+        [
+          "Mexico/General",
+          "Mexico/General"
+        ],
+        [
+          "NZ",
+          "NZ"
+        ],
+        [
+          "NZ-CHAT",
+          "NZ-CHAT"
+        ],
+        [
+          "Navajo",
+          "Navajo"
+        ],
+        [
+          "PRC",
+          "PRC"
+        ],
+        [
+          "PST8PDT",
+          "PST8PDT"
+        ],
+        [
+          "Pacific/Apia",
+          "Pacífico/Apia"
+        ],
+        [
+          "Pacific/Auckland",
+          "Pacífico/Auckland"
+        ],
+        [
+          "Pacific/Bougainville",
+          "Pacífico/Bougainville"
+        ],
+        [
+          "Pacific/Chatham",
+          "Pacífico/Chatham"
+        ],
+        [
+          "Pacific/Chuuk",
+          "Pacífico/Chuuk"
+        ],
+        [
+          "Pacific/Easter",
+          "Pacífico/Pascua"
+        ],
+        [
+          "Pacific/Efate",
+          "Pacífico/Efate"
+        ],
+        [
+          "Pacific/Enderbury",
+          "Pacific/Enderbury"
+        ],
+        [
+          "Pacific/Fakaofo",
+          "Pacífico/Fakaofo"
+        ],
+        [
+          "Pacific/Fiji",
+          "Pacífico/Fiyi"
+        ],
+        [
+          "Pacific/Funafuti",
+          "Pacífico/Funafuti"
+        ],
+        [
+          "Pacific/Galapagos",
+          "Pacífico/Galápagos"
+        ],
+        [
+          "Pacific/Gambier",
+          "Pacífico/Gambier"
+        ],
+        [
+          "Pacific/Guadalcanal",
+          "Pacífico/Guadalcanal"
+        ],
+        [
+          "Pacific/Guam",
+          "Pacífico/Guam"
+        ],
+        [
+          "Pacific/Honolulu",
+          "Pacífico/Honolulu"
+        ],
+        [
+          "Pacific/Johnston",
+          "Pacífico/Johnston"
+        ],
+        [
+          "Pacific/Kanton",
+          "Pacífico/Kanton"
+        ],
+        [
+          "Pacific/Kiritimati",
+          "Pacífico/Kiritimati"
+        ],
+        [
+          "Pacific/Kosrae",
+          "Pacífico/Kosrae"
+        ],
+        [
+          "Pacific/Kwajalein",
+          "Pacífico/Kwajalein"
+        ],
+        [
+          "Pacific/Majuro",
+          "Pacífico/Majuro"
+        ],
+        [
+          "Pacific/Marquesas",
+          "Pacífico/Marquesas"
+        ],
+        [
+          "Pacific/Midway",
+          "Pacífico/Midway"
+        ],
+        [
+          "Pacific/Nauru",
+          "Pacífico/Nauru"
+        ],
+        [
+          "Pacific/Niue",
+          "Pacífico/Niue"
+        ],
+        [
+          "Pacific/Norfolk",
+          "Pacífico/Norfolk"
+        ],
+        [
+          "Pacific/Noumea",
+          "Pacífico/Noumea"
+        ],
+        [
+          "Pacific/Pago_Pago",
+          "Pacífico/Pago_Pago"
+        ],
+        [
+          "Pacific/Palau",
+          "Pacífico/Palaos"
+        ],
+        [
+          "Pacific/Pitcairn",
+          "Pacífico/Pitcairn"
+        ],
+        [
+          "Pacific/Pohnpei",
+          "Pacífico/Pohnpei"
+        ],
+        [
+          "Pacific/Ponape",
+          "Pacific/Ponape"
+        ],
+        [
+          "Pacific/Port_Moresby",
+          "Pacífico/Puerto_Moresby"
+        ],
+        [
+          "Pacific/Rarotonga",
+          "Pacífico/Rarotonga"
+        ],
+        [
+          "Pacific/Saipan",
+          "Pacífico/Saipán"
+        ],
+        [
+          "Pacific/Samoa",
+          "Pacífico/Samoa"
+        ],
+        [
+          "Pacific/Tahiti",
+          "Pacífico/Tahití"
+        ],
+        [
+          "Pacific/Tarawa",
+          "Pacífico/Tarawa"
+        ],
+        [
+          "Pacific/Tongatapu",
+          "Pacífico/Tongatapu"
+        ],
+        [
+          "Pacific/Truk",
+          "Pacific/Truk"
+        ],
+        [
+          "Pacific/Wake",
+          "Pacífico/Wake"
+        ],
+        [
+          "Pacific/Wallis",
+          "Pacífico/Wallis"
+        ],
+        [
+          "Pacific/Yap",
+          "Pacífico/Yap"
+        ],
+        [
+          "Poland",
+          "Poland"
+        ],
+        [
+          "Portugal",
+          "Portugal"
+        ],
+        [
+          "ROC",
+          "ROC"
+        ],
+        [
+          "ROK",
+          "ROK"
+        ],
+        [
+          "Singapore",
+          "Singapore"
+        ],
+        [
+          "Turkey",
+          "Turkey"
+        ],
+        [
+          "UCT",
+          "UCT"
+        ],
+        [
+          "US/Alaska",
+          "US/Alaska"
+        ],
+        [
+          "US/Aleutian",
+          "US/Aleutian"
+        ],
+        [
+          "US/Arizona",
+          "US/Arizona"
+        ],
+        [
+          "US/Central",
+          "US/Central"
+        ],
+        [
+          "US/East-Indiana",
+          "US/East-Indiana"
+        ],
+        [
+          "US/Eastern",
+          "US/Eastern"
+        ],
+        [
+          "US/Hawaii",
+          "US/Hawaii"
+        ],
+        [
+          "US/Indiana-Starke",
+          "US/Indiana-Starke"
+        ],
+        [
+          "US/Michigan",
+          "US/Michigan"
+        ],
+        [
+          "US/Mountain",
+          "US/Mountain"
+        ],
+        [
+          "US/Pacific",
+          "US/Pacific"
+        ],
+        [
+          "US/Samoa",
+          "US/Samoa"
+        ],
+        [
+          "UTC",
+          "UTC"
+        ],
+        [
+          "Universal",
+          "Universal"
+        ],
+        [
+          "W-SU",
+          "W-SU"
+        ],
+        [
+          "WET",
+          "WET"
+        ],
+        [
+          "Zulu",
+          "Zulu"
+        ],
+        [
+          "Etc/GMT-3",
+          "Etc/GMT-3"
+        ],
+        [
+          "Etc/GMT0",
+          "Etc/GMT0"
+        ],
+        [
+          "Etc/Greenwich",
+          "Etc/Greenwich"
+        ],
+        [
+          "Etc/GMT+11",
+          "Etc/GMT+11"
+        ],
+        [
+          "Etc/GMT+8",
+          "Etc/GMT+8"
+        ],
+        [
+          "Etc/GMT+5",
+          "Etc/GMT+5"
+        ],
+        [
+          "Etc/UTC",
+          "Etc/UTC"
+        ],
+        [
+          "Etc/GMT-6",
+          "Etc/GMT-6"
+        ],
+        [
+          "Etc/GMT+1",
+          "Etc/GMT+1"
+        ],
+        [
+          "Etc/GMT+9",
+          "Etc/GMT+9"
+        ],
+        [
+          "Etc/UCT",
+          "Etc/UCT"
+        ],
+        [
+          "Etc/GMT+3",
+          "Etc/GMT+3"
+        ],
+        [
+          "Etc/GMT",
+          "Etc/GMT"
+        ],
+        [
+          "Etc/Universal",
+          "Etc/Universal"
+        ],
+        [
+          "Etc/GMT-11",
+          "Etc/GMT-11"
+        ],
+        [
+          "Etc/GMT-14",
+          "Etc/GMT-14"
+        ],
+        [
+          "Etc/GMT+6",
+          "Etc/GMT+6"
+        ],
+        [
+          "Etc/GMT-12",
+          "Etc/GMT-12"
+        ],
+        [
+          "Etc/GMT-7",
+          "Etc/GMT-7"
+        ],
+        [
+          "Etc/GMT+7",
+          "Etc/GMT+7"
+        ],
+        [
+          "Etc/GMT+2",
+          "Etc/GMT+2"
+        ],
+        [
+          "Etc/GMT+10",
+          "Etc/GMT+10"
+        ],
+        [
+          "Etc/GMT-1",
+          "Etc/GMT-1"
+        ],
+        [
+          "Etc/GMT-9",
+          "Etc/GMT-9"
+        ],
+        [
+          "Etc/Zulu",
+          "Etc/Zulu"
+        ],
+        [
+          "Etc/GMT-5",
+          "Etc/GMT-5"
+        ],
+        [
+          "Etc/GMT-13",
+          "Etc/GMT-13"
+        ],
+        [
+          "Etc/GMT+0",
+          "Etc/GMT+0"
+        ],
+        [
+          "Etc/GMT-2",
+          "Etc/GMT-2"
+        ],
+        [
+          "Etc/GMT-0",
+          "Etc/GMT-0"
+        ],
+        [
+          "Etc/GMT+12",
+          "Etc/GMT+12"
+        ],
+        [
+          "Etc/GMT-10",
+          "Etc/GMT-10"
+        ],
+        [
+          "Etc/GMT+4",
+          "Etc/GMT+4"
+        ],
+        [
+          "Etc/GMT-4",
+          "Etc/GMT-4"
+        ],
+        [
+          "Etc/GMT-8",
+          "Etc/GMT-8"
+        ]
+      ],
+      "sortable": true,
+      "store": true,
+      "string": "Zona horaria",
+      "type": "selection",
+      "ai": false,
+      "module": "mail"
+    },
+    "state": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "active",
+        "date_deadline"
+      ],
+      "exportable": true,
+      "groupable": false,
+      "manual": false,
+      "name": "state",
+      "readonly": true,
+      "required": false,
+      "searchable": false,
+      "selection": [
+        [
+          "overdue",
+          "Vencidas"
+        ],
+        [
+          "today",
+          "Hoy"
+        ],
+        [
+          "planned",
+          "Planeado"
+        ],
+        [
+          "done",
+          "Listo"
+        ]
+      ],
+      "sortable": false,
+      "store": false,
+      "string": "Estado",
+      "type": "selection",
+      "ai": false,
+      "module": "mail"
+    },
+    "mail_template_ids": {
+      "allow_hierachy_operators": false,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [
+        "activity_type_id.mail_template_ids"
+      ],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "mail_template_ids",
+      "readonly": true,
+      "related": "activity_type_id.mail_template_ids",
+      "relation": "mail.template",
+      "required": false,
+      "searchable": true,
+      "sortable": false,
+      "store": false,
+      "string": "Plantillas de correo electrónico",
+      "type": "many2many",
+      "ai": false,
+      "module": "mail"
+    },
+    "can_write": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [
+        "res_model",
+        "res_id",
+        "user_id"
+      ],
+      "exportable": true,
+      "groupable": false,
+      "manual": false,
+      "name": "can_write",
+      "readonly": true,
+      "required": false,
+      "searchable": false,
+      "sortable": false,
+      "store": false,
+      "string": "Puede escribir",
+      "type": "boolean",
+      "ai": false,
+      "module": "mail"
+    },
+    "active": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "active",
+      "readonly": false,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Activo",
+      "type": "boolean",
+      "ai": false,
+      "module": "mail"
+    },
+    "create_uid": {
+      "allow_hierachy_operators": true,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "create_uid",
+      "readonly": true,
+      "relation": "res.users",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Creado por",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "create_date": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "create_date",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Creado el",
+      "type": "datetime",
+      "ai": false,
+      "module": "mail"
+    },
+    "write_uid": {
+      "allow_hierachy_operators": true,
+      "change_default": false,
+      "company_dependent": false,
+      "context": {},
+      "default_export_compatible": false,
+      "depends": [],
+      "domain": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "write_uid",
+      "readonly": true,
+      "relation": "res.users",
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Última actualización por",
+      "type": "many2one",
+      "ai": false,
+      "module": "mail"
+    },
+    "write_date": {
+      "change_default": false,
+      "company_dependent": false,
+      "default_export_compatible": false,
+      "depends": [],
+      "exportable": true,
+      "groupable": true,
+      "manual": false,
+      "name": "write_date",
+      "readonly": true,
+      "required": false,
+      "searchable": true,
+      "sortable": true,
+      "store": true,
+      "string": "Última actualización el",
+      "type": "datetime",
+      "ai": false,
+      "module": "mail"
+    }
+  },
+  "methods": {
+    "action_archive": {
+      "signature": "()",
+      "parameters": {},
+      "doc": "<div class=\"document\">\n\n\n<p>Set <tt class=\"docutils literal\">active</tt> to <tt class=\"docutils literal\">False</tt> on a recordset for active records.</p>\n<p>Note, you probably want to override <cite>write()</cite> method if you want to take\naction once the active field changes.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "action_close_dialog": {
+      "signature": "()",
+      "parameters": {},
+      "api": [
+        "readonly"
+      ],
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_done": {
+      "signature": "()",
+      "parameters": {},
+      "doc": "<div class=\"document\">\n\n\n<p>Wrapper without feedback because web button add context as\nparameter, therefore setting context to feedback</p>\n</div>",
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_done_redirect_to_other": {
+      "signature": "()",
+      "parameters": {},
+      "doc": "<div class=\"document\">\n\n\n<p>Mark activity as done and return action mail.mail_activity_without_access_action.</p>\n<p>Goal: Unless &quot;keep done&quot; activity is enabled, when marking an activity as done,\nthe activity is deleted and can no more be displayed. To overcome this, we return\nan action that will launch the list view displaying the activities corresponding\nto the active_ids from the context (i.e.: the remaining &quot;other activities&quot;). If the\nright context is not available, we recompute the activities to display.</p>\n</div>",
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_done_schedule_next": {
+      "signature": "()",
+      "parameters": {},
+      "doc": "<div class=\"document\">\n\n\n<p>Wrapper without feedback because web button add context as\nparameter, therefore setting context to feedback</p>\n</div>",
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_feedback": {
+      "signature": "(feedback=False, attachment_ids=None)",
+      "parameters": {
+        "feedback": {
+          "default": false
+        },
+        "attachment_ids": {
+          "default": null
+        }
+      },
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_feedback_schedule_next": {
+      "signature": "(feedback=False, attachment_ids=None)",
+      "parameters": {
+        "feedback": {
+          "default": false
+        },
+        "attachment_ids": {
+          "default": null
+        }
+      },
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_notify": {
+      "signature": "()",
+      "parameters": {},
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_open_document": {
+      "signature": "()",
+      "parameters": {},
+      "api": [
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Opens the related record based on the model and ID, or activity if user has no\naccess to the related record.</p>\n</div>",
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_reschedule_nextweek": {
+      "signature": "()",
+      "parameters": {},
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_reschedule_today": {
+      "signature": "()",
+      "parameters": {},
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_reschedule_tomorrow": {
+      "signature": "()",
+      "parameters": {},
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "action_rollback_scheduling": {
+      "signature": "(old_vals_per_pill_id)",
+      "parameters": {
+        "old_vals_per_pill_id": {}
+      },
+      "model": "base",
+      "module": "web_gantt"
+    },
+    "action_unarchive": {
+      "signature": "()",
+      "parameters": {},
+      "doc": "<div class=\"document\">\n\n\n<p>Set <tt class=\"docutils literal\">active</tt> to <tt class=\"docutils literal\">True</tt> on a recordset for inactive records.</p>\n<p>Note, you probably want to override <cite>write()</cite> method if you want to take\naction once the active field changes.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "activity_format": {
+      "signature": "()",
+      "parameters": {},
+      "api": [
+        "readonly"
+      ],
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "ai_find_default_records": {
+      "signature": "(comodel, domain, field_name, property_name=None)",
+      "parameters": {
+        "comodel": {},
+        "domain": {},
+        "field_name": {},
+        "property_name": {
+          "default": null
+        }
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Heuristic for relational AI fields / properties, find the most used records, and fill if necessary.</p>\n<p>Note that <cite>field_name</cite> can be empty, when creating new field in studio.</p>\n</div>",
+      "model": "base",
+      "module": "ai_fields"
+    },
+    "check_field_access": {
+      "signature": "(field, operation) -> None",
+      "parameters": {
+        "field": {
+          "annotation": "Field",
+          "doc": "<p>the field to check</p>"
+        },
+        "operation": {
+          "annotation": "typing.Literal['read', 'write']",
+          "doc": "<p>one of <tt class=\"docutils literal\">read</tt>, <tt class=\"docutils literal\">write</tt></p>"
+        }
+      },
+      "return": {
+        "annotation": "None"
+      },
+      "api": [
+        "model"
+      ],
+      "raise": {
+        "AccessError": "<p>if the user is not allowed to access the provided field</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Check the user access rights on the given field.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "copy": {
+      "signature": "(default=None) -> list[int]",
+      "parameters": {
+        "default": {
+          "default": null,
+          "annotation": "ValuesType | None",
+          "doc": "<p>dictionary of field values to override in the\noriginal values of the copied record, e.g: <tt class=\"docutils literal\">{'field_name': overridden_value, <span class=\"pre\">...}</span></tt></p>"
+        }
+      },
+      "return": {
+        "annotation": "list[int]",
+        "doc": "<p>new records</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Duplicate record <tt class=\"docutils literal\">self</tt> updating it with default values.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "copy_data": {
+      "signature": "(default=None) -> list[ValuesType]",
+      "parameters": {
+        "default": {
+          "default": null,
+          "annotation": "ValuesType | None",
+          "doc": "<p>field values to override in the original values of the copied record</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[ValuesType]",
+        "doc": "<p>list of dictionaries containing all the field values</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Copy given record's data with all its fields values</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "copy_translations": {
+      "signature": "(new, excluded=()) -> None",
+      "parameters": {
+        "new": {
+          "annotation": "Self",
+          "doc": "<p>the new record (copy of the original one)</p>"
+        },
+        "excluded": {
+          "default": [],
+          "annotation": "Collection[str]",
+          "doc": "<p>a container of user-provided field names</p>"
+        }
+      },
+      "return": {
+        "annotation": "None"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Recursively copy the translations from original to new record</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "create": {
+      "signature": "(vals_list) -> list[int]",
+      "parameters": {
+        "vals_list": {
+          "annotation": "list[ValuesType]",
+          "doc": "<p>values for the model's fields, as a list of dictionaries:</p><pre class=\"literal-block\">\n[{'field_name': field_value, ...}, ...]\n</pre><p>For backward compatibility, <tt class=\"docutils literal\">vals_list</tt> may be a dictionary.\nIt is treated as a singleton list <tt class=\"docutils literal\">[vals]</tt>, and a single record\nis returned.</p><p>see <tt class=\"docutils literal\">~.write</tt> for details</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[int]",
+        "doc": "<p>the created records</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "raise": {
+        "AccessError": "<p>if the current user is not allowed to create records of the specified model</p>",
+        "ValidationError": "<p>if user tries to enter invalid value for a selection field</p>",
+        "ValueError": "<p>if a field name specified in the create values does not exist.</p>",
+        "UserError": "<p>if a loop would be created in a hierarchy of objects a result of the operation\n(such as setting an object as its own parent)</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Create new records for the model.</p>\n<p>The new records are initialized using the values from the list of dicts\n<tt class=\"docutils literal\">vals_list</tt>, and if necessary those from <tt class=\"docutils literal\">~.default_get</tt>.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "default_get": {
+      "signature": "(fields) -> ValuesType",
+      "parameters": {
+        "fields": {
+          "annotation": "Sequence[str]",
+          "doc": "<p>names of field whose default is requested</p>"
+        }
+      },
+      "return": {
+        "annotation": "ValuesType",
+        "doc": "<p>a dictionary mapping field names to their corresponding default values,\nif they have a default value.</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return default values for the fields in <tt class=\"docutils literal\">fields_list</tt>. Default\nvalues are determined by the context, user defaults, user fallbacks\nand the model itself.</p>\n<div class=\"admonition note\">\n<p class=\"first admonition-title\">Note</p>\n<p class=\"last\">Unrequested defaults won't be considered, there is no need to return a\nvalue for fields whose names are not in <cite>fields_list</cite>.</p>\n</div>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "export_data": {
+      "signature": "(fields_to_export) -> dict",
+      "parameters": {
+        "fields_to_export": {
+          "annotation": "list",
+          "doc": "<p>list of fields</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict",
+        "doc": "<p>dictionary with a <em>datas</em> matrix</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Export fields for selected objects</p>\n<p>This method is used when exporting data via client menu</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "fields_get": {
+      "signature": "(allfields=None, attributes=None) -> dict[str, ValuesType]",
+      "parameters": {
+        "allfields": {
+          "default": null,
+          "annotation": "Collection[str] | None",
+          "doc": "<p>fields to document, all if empty or not provided</p>"
+        },
+        "attributes": {
+          "default": null,
+          "annotation": "Collection[str] | None",
+          "doc": "<p>attributes to return for each field, all if empty or not provided</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict[str, ValuesType]",
+        "doc": "<p>dictionary mapping field names to a dictionary mapping attributes to values.</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return the definition of each field.</p>\n<p>The returned value is a dictionary (indexed by field name) of\ndictionaries. The _inherits'd fields are included. The string, help,\nand selection (if present) attributes are translated.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "formatted_read_group": {
+      "signature": "(domain, groupby=(), aggregates=(), having=(), offset=0, limit=None, order=None) -> list[dict]",
+      "parameters": {
+        "domain": {
+          "annotation": "DomainType",
+          "doc": "<p><tt class=\"docutils literal\">A search domain &lt;reference/orm/domains&gt;</tt>.\nUse an empty list to match all records.</p>"
+        },
+        "groupby": {
+          "default": [],
+          "annotation": "Sequence[str]",
+          "doc": "<p>list of groupby descriptions by which the\nrecords will be grouped.</p><p>A groupby description is either a field (then it will be\ngrouped by that field) or a string\n<tt class=\"docutils literal\"><span class=\"pre\">'&lt;field&gt;:&lt;granularity&gt;'</span></tt>.</p><p>Right now, the only supported granularities are:</p><ul class=\"simple\">\n<li><tt class=\"docutils literal\">day</tt></li>\n<li><tt class=\"docutils literal\">week</tt></li>\n<li><tt class=\"docutils literal\">month</tt></li>\n<li><tt class=\"docutils literal\">quarter</tt></li>\n<li><tt class=\"docutils literal\">year</tt></li>\n</ul><p>and they only make sense for date/datetime fields.</p><p>Additionally integer date parts are also supported:</p><ul class=\"simple\">\n<li><tt class=\"docutils literal\">year_number</tt></li>\n<li><tt class=\"docutils literal\">quarter_number</tt></li>\n<li><tt class=\"docutils literal\">month_number</tt></li>\n<li><tt class=\"docutils literal\">iso_week_number</tt></li>\n<li><tt class=\"docutils literal\">day_of_year</tt></li>\n<li><tt class=\"docutils literal\">day_of_month</tt></li>\n<li><tt class=\"docutils literal\">day_of_week</tt></li>\n<li><tt class=\"docutils literal\">hour_number</tt></li>\n<li><tt class=\"docutils literal\">minute_number</tt></li>\n<li><tt class=\"docutils literal\">second_number</tt></li>\n</ul>"
+        },
+        "aggregates": {
+          "default": [],
+          "annotation": "Sequence[str]",
+          "doc": "<p>list of aggregates specification. Each\nelement is <tt class=\"docutils literal\"><span class=\"pre\">'&lt;field&gt;:&lt;agg&gt;'</span></tt> (aggregate field with\naggregation function <tt class=\"docutils literal\">agg</tt>). The possible aggregation\nfunctions are the ones provided by\n<a class=\"reference external\" href=\"https://www.postgresql.org/docs/current/static/functions-aggregate.html\">PostgreSQL</a>,\nexcept <tt class=\"docutils literal\">count_distinct</tt> and <tt class=\"docutils literal\">array_agg_distinct</tt> with\nthe expected meaning.</p>"
+        },
+        "having": {
+          "default": [],
+          "annotation": "DomainType",
+          "doc": "<p>A domain where the valid &quot;fields&quot; are the\naggregates.</p>"
+        },
+        "offset": {
+          "default": 0,
+          "annotation": "int",
+          "doc": "<p>optional number of groups to skip</p>"
+        },
+        "limit": {
+          "default": null,
+          "annotation": "int | None",
+          "doc": "<p>optional max number of groups to return</p>"
+        },
+        "order": {
+          "default": null,
+          "annotation": "str | None",
+          "doc": "<p>optional <tt class=\"docutils literal\">order by</tt> specification, for\noverriding the natural sort ordering of the groups, see\n<tt class=\"docutils literal\">~.search</tt>.</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[dict]",
+        "doc": "<p>list of dict such as\n<tt class=\"docutils literal\"><span class=\"pre\">[{'groupy_spec':</span> value, <span class=\"pre\">...},</span> <span class=\"pre\">...]</span></tt> containing:</p><ul class=\"simple\">\n<li>the groupby values: <tt class=\"docutils literal\">{groupby[i]: &lt;value&gt;}</tt></li>\n<li>the aggregate values: <tt class=\"docutils literal\">{aggregates[i]: &lt;value&gt;}</tt></li>\n<li><tt class=\"docutils literal\">'__extra_domain'</tt>: list of tuples specifying the group\nsearch criteria</li>\n<li><tt class=\"docutils literal\">'__fold'</tt>: boolean if a fold_name is set on the comodel\nand read_group_expand is activated</li>\n</ul>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "raise": {
+        "AccessError": "<p>if user is not allowed to access requested\ninformation</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>A method similar to <tt class=\"docutils literal\">_read_group</tt> but with all the\nformatting needed by the webclient.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "formatted_read_grouping_sets": {
+      "signature": "(domain, grouping_sets, aggregates=(), order=None) -> list[list[dict]]",
+      "parameters": {
+        "domain": {
+          "annotation": "DomainType",
+          "doc": "<p><tt class=\"docutils literal\">A search domain &lt;reference/orm/domains&gt;</tt>.\nUse an empty list to match all records.</p>"
+        },
+        "grouping_sets": {
+          "annotation": "Sequence[Sequence[str]]",
+          "doc": "<p>list of list of groupby descriptions by which the\nrecords will be grouped.</p><p>A groupby description is either a field (then it will be\ngrouped by that field) or a string\n<tt class=\"docutils literal\"><span class=\"pre\">'&lt;field&gt;:&lt;granularity&gt;'</span></tt>.</p><p>Right now, the only supported granularities are:</p><ul class=\"simple\">\n<li><tt class=\"docutils literal\">day</tt></li>\n<li><tt class=\"docutils literal\">week</tt></li>\n<li><tt class=\"docutils literal\">month</tt></li>\n<li><tt class=\"docutils literal\">quarter</tt></li>\n<li><tt class=\"docutils literal\">year</tt></li>\n</ul><p>and they only make sense for date/datetime fields.</p><p>Additionally integer date parts are also supported:</p><ul class=\"simple\">\n<li><tt class=\"docutils literal\">year_number</tt></li>\n<li><tt class=\"docutils literal\">quarter_number</tt></li>\n<li><tt class=\"docutils literal\">month_number</tt></li>\n<li><tt class=\"docutils literal\">iso_week_number</tt></li>\n<li><tt class=\"docutils literal\">day_of_year</tt></li>\n<li><tt class=\"docutils literal\">day_of_month</tt></li>\n<li><tt class=\"docutils literal\">day_of_week</tt></li>\n<li><tt class=\"docutils literal\">hour_number</tt></li>\n<li><tt class=\"docutils literal\">minute_number</tt></li>\n<li><tt class=\"docutils literal\">second_number</tt></li>\n</ul>"
+        },
+        "aggregates": {
+          "default": [],
+          "annotation": "Sequence[str]",
+          "doc": "<p>list of aggregates specification. Each\nelement is <tt class=\"docutils literal\"><span class=\"pre\">'&lt;field&gt;:&lt;agg&gt;'</span></tt> (aggregate field with\naggregation function <tt class=\"docutils literal\">agg</tt>). The possible aggregation\nfunctions are the ones provided by\n<a class=\"reference external\" href=\"https://www.postgresql.org/docs/current/static/functions-aggregate.html\">PostgreSQL</a>,\nexcept <tt class=\"docutils literal\">count_distinct</tt> and <tt class=\"docutils literal\">array_agg_distinct</tt> with\nthe expected meaning.</p>"
+        },
+        "order": {
+          "kind": "KEYWORD_ONLY",
+          "default": null,
+          "annotation": "str | None",
+          "doc": "<p>optional <tt class=\"docutils literal\">order by</tt> specification, for\noverriding the natural sort ordering of the groups, see\n<tt class=\"docutils literal\">~.search</tt>.</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[list[dict]]",
+        "doc": "<p>list of list of dict such as\n<tt class=\"docutils literal\"><span class=\"pre\">[[{'groupy_spec':</span> value, <span class=\"pre\">...},</span> <span class=\"pre\">...],</span> <span class=\"pre\">...]</span></tt> containing:</p><ul class=\"simple\">\n<li>the groupby values: <tt class=\"docutils literal\">{groupby[i]: &lt;value&gt;}</tt></li>\n<li>the aggregate values: <tt class=\"docutils literal\">{aggregates[i]: &lt;value&gt;}</tt></li>\n<li><tt class=\"docutils literal\">'__extra_domain'</tt>: list of tuples specifying the group\nsearch criteria</li>\n<li><tt class=\"docutils literal\">'__fold'</tt>: boolean if a fold_name is set on the comodel\nand read_group_expand is activated</li>\n</ul>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "raise": {
+        "AccessError": "<p>if user is not allowed to access requested\ninformation</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>A method similar to <tt class=\"docutils literal\">_read_grouping_set</tt> but with all the\nformatting needed by the webclient.\nIt is a multi groupby version of formatted_read_group allowing to have\naggregates for different groupby specifications in a single SQL requests.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "gantt_undo_drag_drop": {
+      "signature": "(drag_action, data=None)",
+      "parameters": {
+        "drag_action": {},
+        "data": {
+          "default": null
+        }
+      },
+      "model": "base",
+      "module": "web_gantt"
+    },
+    "get_activity_data": {
+      "signature": "(res_model, domain, limit=None, offset=0, fetch_done=False) -> dict",
+      "parameters": {
+        "res_model": {
+          "annotation": "str",
+          "doc": "<p>model of the records to fetch</p>"
+        },
+        "domain": {
+          "annotation": "list",
+          "doc": "<p>record search domain</p>"
+        },
+        "limit": {
+          "default": null,
+          "annotation": "int",
+          "doc": "<p>maximum number of records to fetch</p>"
+        },
+        "offset": {
+          "default": 0,
+          "annotation": "int",
+          "doc": "<p>offset of the first record to fetch</p>"
+        },
+        "fetch_done": {
+          "default": false,
+          "annotation": "bool",
+          "doc": "<p>determines if &quot;done&quot; activities are integrated in the\naggregated data or not.</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict",
+        "doc": "<dl class=\"docutils\">\n<dt>{'activity_types': dict of activity type info</dt>\n<dd>{id: int, name: str, mail_template: list of {id:int, name:str}}</dd>\n<dt>'activity_res_ids': list&lt;int&gt; of record id ordered by closest date</dt>\n<dd>(deadline for ongoing activities, and done date for done activities)</dd>\n<dt>'grouped_activities': dict&lt;dict&gt;</dt>\n<dd><dl class=\"first last docutils\">\n<dt>res_id -&gt; activity_type_id -&gt; aggregated info as:</dt>\n<dd><p class=\"first\">count_by_state dict: mapping state to count (ex.: 'planned': 2)\nids list: activity ids for the res_id and activity_type_id\nreporting_date str: aggregated date of the related activities as</p>\n<div class=\"system-message\">\n<p class=\"system-message-title\">System Message: ERROR/3 (<tt class=\"docutils\">&lt;string&gt;</tt>, line 24)</p>\nUnexpected indentation.</div>\n<blockquote>\noldest deadline of ongoing activities if there are any\nor most recent date done of completed activities</blockquote>\n<p>state dict: aggregated state of the related activities\nuser_assigned_ids list: activity responsible id ordered</p>\n<div class=\"system-message\">\n<p class=\"system-message-title\">System Message: ERROR/3 (<tt class=\"docutils\">&lt;string&gt;</tt>, line 28)</p>\nUnexpected indentation.</div>\n<blockquote>\nby closest deadline of the related activities</blockquote>\n<dl class=\"last docutils\">\n<dt>attachments_info: dict with information about the attachments</dt>\n<dd>{'count': int, 'most_recent_id': int, 'most_recent_name': str}</dd>\n</dl>\n</dd>\n</dl>\n</dd>\n</dl><p>}</p>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Get aggregate data about records and their activities.</p>\n<p>The goal is to fetch and compute aggregated data about records and their\nactivities to display them in the activity views and the chatter. For example,\nthe activity view displays it as a table with columns and rows being respectively\nthe activity_types and the activity_res_ids, and the grouped_activities being the\ntable entries with the aggregated data.</p>\n</div>",
+      "model": "mail.activity",
+      "module": "mail"
+    },
+    "get_ai_field_value": {
+      "signature": "(fname, changes)",
+      "parameters": {
+        "fname": {
+          "doc": "<p>name of the field for which the value should be obtained</p>"
+        },
+        "changes": {
+          "doc": "<p>dict of field values containing the changes to apply before querying\nthe LLM</p>"
+        }
+      },
+      "return": {
+        "doc": "<p>the value to apply to the field in the format of <tt class=\"docutils literal\">web_read</tt>, except for\nmany2many fields where the value is a command to apply</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Get the value of an AI field based on the response of a LLM.</p>\n</div>",
+      "model": "base",
+      "module": "ai_fields"
+    },
+    "get_ai_property_value": {
+      "signature": "(full_name, changes)",
+      "parameters": {
+        "full_name": {
+          "doc": "<p>full name of the property (field.property) for which the value should be\nobtained</p>"
+        },
+        "changes": {
+          "doc": "<p>dict of field values containing the changes to apply before querying the\nLLM</p>"
+        }
+      },
+      "return": {
+        "doc": "<p>The value to apply to the property field in the format of <tt class=\"docutils literal\">web_read</tt></p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Get the value of an AI property based on the response of a LLM.</p>\n</div>",
+      "model": "base",
+      "module": "ai_fields"
+    },
+    "get_base_url": {
+      "signature": "() -> str",
+      "parameters": {},
+      "return": {
+        "annotation": "str",
+        "doc": "<p>the base url for this record</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Return rooturl for a specific record.</p>\n<p>By default, it returns the ir.config.parameter of base_url\nbut it can be overridden by model.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "get_cohort_data": {
+      "signature": "(date_start, date_stop, measure, interval, domain, mode, timeline)",
+      "parameters": {
+        "date_start": {
+          "doc": "<p>the starting date to use in the group_by clause</p>"
+        },
+        "date_stop": {
+          "doc": "<p>the date field which mark the change of state</p>"
+        },
+        "measure": {
+          "doc": "<p>the field to aggregate</p>"
+        },
+        "interval": {
+          "doc": "<p>the interval of time between two cells ('day', 'week', 'month', 'quarter', 'year')</p>"
+        },
+        "domain": {
+          "doc": "<p>a domain to limit the _read_group</p>"
+        },
+        "mode": {
+          "doc": "<p>the mode of aggregation ('retention', 'churn') [default='retention']</p>"
+        },
+        "timeline": {
+          "doc": "<p>the direction to display data ('forward', 'backward') [default='forward']</p>"
+        }
+      },
+      "return": {
+        "doc": "<p>dictionary containing a total amount of records considered and a\nlist of rows each of which contains 16 cells.</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Get all the data needed to display a cohort view</p>\n</div>",
+      "model": "base",
+      "module": "web_cohort"
+    },
+    "get_empty_list_help": {
+      "signature": "(help_message) -> str",
+      "parameters": {
+        "help_message": {
+          "annotation": "str",
+          "doc": "<p>ir.actions.act_window help content</p>"
+        }
+      },
+      "return": {
+        "annotation": "str",
+        "doc": "<p>help message displayed when there is no result to display\nin a list/kanban view (by default, it returns the action help)</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Hook method to customize the help message in empty list/kanban views.</p>\n<p>By default, it returns the help received as parameter.</p>\n</div>",
+      "model": "base",
+      "module": "base"
+    },
+    "get_external_id": {
+      "signature": "() -> dict[IdType, str]",
+      "parameters": {},
+      "return": {
+        "annotation": "dict[IdType, str]",
+        "doc": "<p>map of ids to their fully qualified XML ID,\ndefaulting to an empty string when there's none\n(to be usable as a function field),\ne.g.:</p><pre class=\"literal-block\">\n{ 'id': 'module.ext_id',\n  'id2': '' }\n</pre>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Retrieve the External ID of any database record, if there\nis one. This method works as a possible implementation\nfor a function field, to be able to add it to any\nmodel object easily, referencing it as <tt class=\"docutils literal\">Model.get_external_id</tt>.</p>\n<p>When multiple External IDs exist for a record, only one\nof them is returned (randomly).</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "get_field_translations": {
+      "signature": "(field_name, langs=None) -> tuple[list[dict[str, str]], dict[str, typing.Any]]",
+      "parameters": {
+        "field_name": {
+          "annotation": "str",
+          "doc": "<p>field name</p>"
+        },
+        "langs": {
+          "default": null,
+          "annotation": "Collection[str] | None",
+          "doc": "<p>languages</p>"
+        }
+      },
+      "return": {
+        "annotation": "tuple[list[dict[str, str]], dict[str, typing.Any]]",
+        "doc": "<p>(translations, context) where\ntranslations: list of dicts like [{&quot;lang&quot;: lang, &quot;source&quot;: source_term, &quot;value&quot;: value_term}]\ncontext: {&quot;translation_type&quot;: &quot;text&quot;/&quot;char&quot;, &quot;translation_show_source&quot;: True/False}</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Get model/model_term translations for records.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "get_formview_action": {
+      "signature": "(access_uid=None)",
+      "parameters": {
+        "access_uid": {
+          "default": null
+        }
+      },
+      "api": [
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<dl class=\"docutils\">\n<dt>Return an action to open the document <tt class=\"docutils literal\">self</tt>. This method is meant</dt>\n<dd>to be overridden in addons that want to give specific view ids for\nexample.</dd>\n</dl>\n<p>An optional access_uid holds the user that will access the document\nthat could be different from the current user.</p>\n</div>",
+      "model": "base",
+      "module": "base"
+    },
+    "get_formview_id": {
+      "signature": "(access_uid=None)",
+      "parameters": {
+        "access_uid": {
+          "default": null
+        }
+      },
+      "api": [
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return a view id to open the document <tt class=\"docutils literal\">self</tt> with. This method is\nmeant to be overridden in addons that want to give specific view ids\nfor example.</p>\n<p>Optional access_uid holds the user that would access the form view\nid different from the current environment user.</p>\n</div>",
+      "model": "base",
+      "module": "base"
+    },
+    "get_gantt_data": {
+      "signature": "(domain, groupby, read_specification, limit=None, offset=0, unavailability_fields=None, progress_bar_fields=None, start_date=None, stop_date=None, scale=None)",
+      "parameters": {
+        "domain": {
+          "doc": "<p>search domain</p>"
+        },
+        "groupby": {
+          "doc": "<p>list of field to group on (see <tt class=\"docutils literal\">groupby`</tt> param of <tt class=\"docutils literal\">_read_group</tt>)</p>"
+        },
+        "read_specification": {
+          "doc": "<p>web_read specification to read records within the groups</p>"
+        },
+        "limit": {
+          "default": null,
+          "doc": "<p>see <tt class=\"docutils literal\">limit</tt> param of <tt class=\"docutils literal\">_read_group</tt></p>"
+        },
+        "offset": {
+          "default": 0,
+          "doc": "<p>see <tt class=\"docutils literal\">offset</tt> param of <tt class=\"docutils literal\">_read_group</tt></p>"
+        },
+        "unavailability_fields": {
+          "default": null,
+          "annotation": "boolean",
+          "doc": ""
+        },
+        "progress_bar_fields": {
+          "default": null
+        },
+        "start_date": {
+          "default": null,
+          "annotation": "string",
+          "doc": "<p>start datetime in utc, e.g. &quot;2024-06-22 23:00:00&quot;</p>"
+        },
+        "stop_date": {
+          "default": null,
+          "annotation": "string",
+          "doc": "<p>stop datetime in utc</p>"
+        },
+        "scale": {
+          "default": null,
+          "annotation": "string",
+          "doc": "<p>among &quot;day&quot;, &quot;week&quot;, &quot;month&quot; and &quot;year&quot;</p>"
+        }
+      },
+      "return": {
+        "doc": "<p>example:</p><pre class=\"literal-block\">\n{\n    'groups': [\n        {\n            '&lt;groupby_1&gt;': &lt;value_groupby_1&gt;,\n            ...,\n            '__record_ids': [&lt;ids&gt;]\n        }\n    ],\n    'records': [&lt;record data&gt;]\n    'length': total number of groups\n    'unavailabilities': {\n        '&lt;unavailability_fields_1&gt;': &lt;value_unavailability_fields_1&gt;,\n        ...\n    }\n    'progress_bars': {\n        '&lt;progress_bar_fields_1&gt;': &lt;value_progress_bar_fields_1&gt;,\n        ...\n    }\n}\n</pre>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Returns the result of a web_read_group (and optionally search for and read records inside each\ngroup), and the total number of groups matching the search domain.</p>\n</div>",
+      "model": "base",
+      "module": "web_gantt"
+    },
+    "get_import_templates": {
+      "signature": "()",
+      "parameters": {},
+      "return": {
+        "doc": "<p>a list(dict) containing label and template path\nlike <tt class=\"docutils literal\"><span class=\"pre\">[{'label':</span> 'foo', 'template': <span class=\"pre\">'path'}]</span></tt></p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Get the import templates label and path.</p>\n</div>",
+      "model": "base",
+      "module": "base_import"
+    },
+    "get_metadata": {
+      "signature": "() -> list[ValuesType]",
+      "parameters": {},
+      "return": {
+        "annotation": "list[ValuesType]",
+        "doc": "<p>list of ownership dictionaries for each requested record with the following keys:</p><ul class=\"simple\">\n<li>id: object id</li>\n<li>create_uid: user who created the record</li>\n<li>create_date: date when the record was created</li>\n<li>write_uid: last user who changed the record</li>\n<li>write_date: date of the last change to the record</li>\n<li>xmlid: XML ID to use to refer to this record (if there is one), in format <tt class=\"docutils literal\">module.name</tt></li>\n<li>xmlids: list of dict with xmlid in format <tt class=\"docutils literal\">module.name</tt>, and noupdate as boolean</li>\n<li>noupdate: A boolean telling if the record will be updated or not</li>\n</ul>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Return some metadata about the given records.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "get_property_definition": {
+      "signature": "(full_name) -> dict",
+      "parameters": {
+        "full_name": {
+          "annotation": "str",
+          "doc": "<p>Name of the field / property\n(e.g. &quot;property.integer&quot;)</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return the definition of the given property.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "get_view": {
+      "signature": "(view_id=None, view_type='form', options) -> dict",
+      "parameters": {
+        "view_id": {
+          "default": null,
+          "doc": "<p>id of the view or None</p>",
+          "annotations": "int or None"
+        },
+        "view_type": {
+          "default": "form",
+          "annotation": "str",
+          "doc": "<p>type of the view to return if view_id is None,\none of <tt class=\"docutils literal\">'form'</tt>, <tt class=\"docutils literal\">'list'</tt>, ...</p>"
+        },
+        "options": {
+          "kind": "VAR_KEYWORD",
+          "doc": "<p>options to return additional features</p><table class=\"docutils field-list\" frame=\"void\" rules=\"none\">\n<col class=\"field-name\" />\n<col class=\"field-body\" />\n<tbody valign=\"top\">\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param bool mobile:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">true if the web client is currently using the\nresponsive mobile view (to use kanban views instead of list\nviews for x2many fields)</td>\n</tr>\n</tbody>\n</table>"
+        }
+      },
+      "return": {
+        "annotation": "dict",
+        "doc": "<p>composition of the requested view (including inherited views\nand extensions)</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "raise": {
+        "AttributeError": "<ul class=\"simple\">\n<li>if the inherited view has unknown position to work with other\nthan 'before', 'after', 'inside', 'replace'</li>\n<li>if some tag other than 'position' is found in parent view</li>\n</ul>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>get_view([view_id | view_type='form'])</p>\n<p>Get the detailed composition of the requested view like model, view\narchitecture.</p>\n<p>The return of the method can only depend on the requested view types,\naccess rights (views or other records), view access rules, options,\ncontext lang and TYPE_view_ref (other context values cannot be used).</p>\n</div>",
+      "model": "base",
+      "module": "base"
+    },
+    "get_views": {
+      "signature": "(views, options=None)",
+      "parameters": {
+        "views": {
+          "doc": "<p>list of [view_id, view_type]</p>"
+        },
+        "options": {
+          "default": null,
+          "annotation": "dict",
+          "doc": "<p>a dict optional boolean flags, set to enable:</p><dl class=\"docutils\">\n<dt><tt class=\"docutils literal\">toolbar</tt></dt>\n<dd>includes contextual actions when loading fields_views</dd>\n<dt><tt class=\"docutils literal\">load_filters</tt></dt>\n<dd>returns the model's filters</dd>\n<dt><tt class=\"docutils literal\">action_id</tt></dt>\n<dd>id of the action to get the filters, otherwise loads the global\nfilters or the model</dd>\n</dl>"
+        }
+      },
+      "return": {
+        "doc": "<p>dictionary with fields_views, fields and optionally filters</p>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Returns the fields_views of given views, along with the fields of\nthe current model, and optionally its filters for the given action.</p>\n<p>The return of the method can only depend on the requested view types,\naccess rights (views or other records), view access rules, options,\ncontext lang and TYPE_view_ref (other context values cannot be used).</p>\n<p>Python expressions contained in views or representing domains (on\npython fields) will be evaluated by the client with all the context\nvalues as well as the record values it has.</p>\n</div>",
+      "model": "base",
+      "module": "base"
+    },
+    "grid_unavailability": {
+      "signature": "(start_date, end_date, groupby='', res_ids=())",
+      "parameters": {
+        "start_date": {
+          "annotation": "str",
+          "doc": "<p>the start date of the grid view.</p>"
+        },
+        "end_date": {
+          "annotation": "str",
+          "doc": "<p>the end date of the grid view.</p>"
+        },
+        "groupby": {
+          "default": "",
+          "annotation": "str",
+          "doc": "<p>field to use to group by the unavailability\nintervals.</p>"
+        },
+        "res_ids": {
+          "default": [],
+          "annotation": "list[int]",
+          "doc": "<p>the ids to use to correctly groupby\nwithout adding new data in the grid.</p>"
+        }
+      },
+      "return": {
+        "doc": "<p>dict in which the key is the field specified in the\ngroupby parameter (or just <tt class=\"docutils literal\">False</tt>) and values will be a\nlist of unavailbility dates.</p><p>Example:</p><pre class=\"literal-block\">\n&gt;&gt;&gt; grid_unavailability(\n...     start_date='2022-12-19'\n...     end_date='2022-12-25',\n...     groupby='foo_id',  # many2one\n...     res_ids=[1, 2]\n... )\n{\n    1: [&quot;2022-12-24&quot;, &quot;2022-12-25&quot;],\n    2: [&quot;2022-12-23&quot;, &quot;2022-12-24&quot;, &quot;2022-12-25&quot;],\n}\n</pre>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Get the unavailability intervals for the grid view when the column is a\nDate.</p>\n</div>",
+      "model": "base",
+      "module": "web_grid"
+    },
+    "grid_update_cell": {
+      "signature": "(domain, measure_field_name, value)",
+      "parameters": {
+        "domain": {
+          "annotation": "list",
+          "doc": "<p>domain to apply to fetch the records in the cell</p>"
+        },
+        "measure_field_name": {
+          "annotation": "str",
+          "doc": "<p>the field name used as measure</p>"
+        },
+        "value": {
+          "annotation": "float",
+          "doc": "<p>value to add</p>"
+        }
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Update a grid cell</p>\n</div>",
+      "model": "base",
+      "module": "web_grid"
+    },
+    "has_access": {
+      "signature": "(operation) -> bool",
+      "parameters": {
+        "operation": {
+          "annotation": "str"
+        }
+      },
+      "return": {
+        "annotation": "bool"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Return whether the current user is allowed to perform <tt class=\"docutils literal\">operation</tt>\non all the records in <tt class=\"docutils literal\">self</tt>. The method is fully consistent with\nmethod <tt class=\"docutils literal\">check_access</tt> but returns a boolean instead.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "has_field_access": {
+      "signature": "(field, operation) -> bool",
+      "parameters": {
+        "field": {
+          "annotation": "Field",
+          "doc": "<p>the field to check</p>"
+        },
+        "operation": {
+          "annotation": "typing.Literal['read', 'write']",
+          "doc": "<p>one of <tt class=\"docutils literal\">read</tt>, <tt class=\"docutils literal\">write</tt></p>"
+        }
+      },
+      "return": {
+        "annotation": "bool",
+        "doc": "<p>whether the field is accessible</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Determine whether the user access rights on the given field for the given operation.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "load": {
+      "signature": "(fields, data)",
+      "parameters": {
+        "fields": {
+          "doc": "<p>list of fields to import, at the same index as the corresponding data</p>",
+          "annotations": "list(str)"
+        },
+        "data": {
+          "doc": "<p>row-major matrix of data to import</p>",
+          "annotations": "list(list(str))"
+        }
+      },
+      "return": {
+        "doc": "<p>{ids: list(int)|False, messages: [Message][, lastrow: int]}</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Attempts to load the data matrix, and returns a list of ids (or\n<tt class=\"docutils literal\">False</tt> if there was an error and no id could be generated) and a\nlist of messages.</p>\n<p>The ids are those of the records created and saved (in database), in\nthe same order they were extracted from the file. They can be passed\ndirectly to <tt class=\"docutils literal\">~read</tt></p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "mail_allowed_qweb_expressions": {
+      "signature": "()",
+      "parameters": {},
+      "api": [
+        "model"
+      ],
+      "model": "base",
+      "module": "mail"
+    },
+    "mail_get_partner_fields": {
+      "signature": "()",
+      "parameters": {},
+      "model": "base",
+      "module": "mail"
+    },
+    "name_create": {
+      "signature": "(name) -> tuple[int, str] | typing.Literal[False]",
+      "parameters": {
+        "name": {
+          "annotation": "str",
+          "doc": "<p>display name of the record to create</p>"
+        }
+      },
+      "return": {
+        "annotation": "tuple[int, str] | typing.Literal[False]",
+        "doc": "<p>the (id, display_name) pair value of the created record</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Create a new record by calling <tt class=\"docutils literal\">~.create</tt> with only one value\nprovided: the display name of the new record.</p>\n<p>The new record will be initialized with any default values\napplicable to this model, or provided through the context. The usual\nbehavior of <tt class=\"docutils literal\">~.create</tt> applies.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "name_search": {
+      "signature": "(name='', domain=None, operator='ilike', limit=100) -> list[tuple[int, str]]",
+      "parameters": {
+        "name": {
+          "default": "",
+          "annotation": "str",
+          "doc": "<p>the name pattern to match</p>"
+        },
+        "domain": {
+          "default": null,
+          "annotation": "DomainType | None",
+          "doc": "<p>search domain (see <tt class=\"docutils literal\">~.search</tt> for syntax),\nspecifying further restrictions</p>"
+        },
+        "operator": {
+          "default": "ilike",
+          "annotation": "str",
+          "doc": "<p>domain operator for matching <tt class=\"docutils literal\">name</tt>,\nsuch as <tt class=\"docutils literal\">'like'</tt> or <tt class=\"docutils literal\">'='</tt>.</p>"
+        },
+        "limit": {
+          "default": 100,
+          "annotation": "int",
+          "doc": "<p>max number of records to return</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[tuple[int, str]]",
+        "doc": "<p>list of pairs <tt class=\"docutils literal\">(id, display_name)</tt> for all matching records.</p>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Search for records that have a display name matching the given\n<tt class=\"docutils literal\">name</tt> pattern when compared with the given <tt class=\"docutils literal\">operator</tt>, while also\nmatching the optional search domain (<tt class=\"docutils literal\">domain</tt>).</p>\n<p>This is used for example to provide suggestions based on a partial\nvalue for a relational field. Should usually behave as the reverse of\n<tt class=\"docutils literal\">display_name</tt>, but that is not guaranteed.</p>\n<p>This method is equivalent to calling <tt class=\"docutils literal\">~.search</tt> with a search\ndomain based on <tt class=\"docutils literal\">display_name</tt> and mapping id and display_name on\nthe resulting search.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "onchange": {
+      "signature": "(values, field_names, fields_spec) -> dict",
+      "parameters": {
+        "values": {
+          "annotation": "dict"
+        },
+        "field_names": {
+          "annotation": "list[str]"
+        },
+        "fields_spec": {
+          "annotation": "dict"
+        }
+      },
+      "return": {
+        "annotation": "dict"
+      },
+      "model": "core",
+      "module": "core"
+    },
+    "read": {
+      "signature": "(fields=None, load='_classic_read') -> list[ValuesType]",
+      "parameters": {
+        "fields": {
+          "default": null,
+          "annotation": "Sequence[str] | None",
+          "doc": "<p>field names to return (default is all fields)</p>"
+        },
+        "load": {
+          "default": "_classic_read",
+          "annotation": "str",
+          "doc": "<p>loading mode, currently the only option is to set to\n<tt class=\"docutils literal\">None</tt> to avoid loading the <cite>display_name</cite> of m2o fields</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[ValuesType]",
+        "doc": "<p>a list of dictionaries mapping field names to their values,\nwith one dictionary per record</p>"
+      },
+      "api": [
+        "readonly"
+      ],
+      "raise": {
+        "AccessError": "<p>if user is not allowed to access requested information</p>",
+        "ValueError": "<p>if a requested field does not exist</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Read the requested fields for the records in <tt class=\"docutils literal\">self</tt>, and return their\nvalues as a list of dicts.</p>\n<p>This is a high-level method that is not supposed to be overridden. In\norder to modify how fields are read from database, see methods\n<tt class=\"docutils literal\">_fetch_query</tt> and <tt class=\"docutils literal\">_read_format</tt>.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "read_progress_bar": {
+      "signature": "(domain, group_by, progress_bar)",
+      "parameters": {
+        "domain": {
+          "doc": "<p>the domain used in the kanban view to filter records</p>"
+        },
+        "group_by": {
+          "doc": "<p>the name of the field used to group records into\nkanban columns</p>"
+        },
+        "progress_bar": {
+          "doc": "<p>the <tt class=\"docutils literal\">&lt;progressbar/&gt;</tt> declaration\nattributes (field, colors, sum)</p>"
+        }
+      },
+      "return": {
+        "doc": "<p>a dictionnary mapping group_by values to dictionnaries mapping\nprogress bar field values to the related number of records</p>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Gets the data needed for all the kanban column progressbars.\nThese are fetched alongside read_group operation.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "search": {
+      "signature": "(domain, offset=0, limit=None, order=None) -> list[int]",
+      "parameters": {
+        "domain": {
+          "annotation": "DomainType",
+          "doc": "<p><tt class=\"docutils literal\">A search domain &lt;reference/orm/domains&gt;</tt>. Use an empty\nlist to match all records.</p>"
+        },
+        "offset": {
+          "default": 0,
+          "annotation": "int",
+          "doc": "<p>number of results to ignore (default: none)</p>"
+        },
+        "limit": {
+          "default": null,
+          "annotation": "int | None",
+          "doc": "<p>maximum number of records to return (default: all)</p>"
+        },
+        "order": {
+          "default": null,
+          "annotation": "str | None",
+          "doc": "<p>sort string</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[int]",
+        "doc": "<p>at most <tt class=\"docutils literal\">limit</tt> records matching the search criteria</p>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "raise": {
+        "AccessError": "<p>if user is not allowed to access requested information</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Search for the records that satisfy the given <tt class=\"docutils literal\">domain</tt>\n<tt class=\"docutils literal\">search domain &lt;reference/orm/domains&gt;</tt>.</p>\n<p>This is a high-level method, which should not be overridden. Its actual\nimplementation is done by method <tt class=\"docutils literal\">_search</tt>.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "search_count": {
+      "signature": "(domain, limit=None) -> int",
+      "parameters": {
+        "domain": {
+          "annotation": "DomainType",
+          "doc": "<p><tt class=\"docutils literal\">A search domain &lt;reference/orm/domains&gt;</tt>. Use an empty\nlist to match all records.</p>"
+        },
+        "limit": {
+          "default": null,
+          "annotation": "int | None",
+          "doc": "<p>maximum number of record to count (upperbound) (default: all)</p>"
+        }
+      },
+      "return": {
+        "annotation": "int"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return the number of records in the current model matching\n<tt class=\"docutils literal\">the provided domain &lt;reference/orm/domains&gt;</tt>.</p>\n<p>This is a high-level method, which should not be overridden. Its actual\nimplementation is done by method <tt class=\"docutils literal\">_search</tt>.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "search_panel_select_multi_range": {
+      "signature": "(field_name, kwargs)",
+      "parameters": {
+        "field_name": {
+          "doc": "<p>the name of a filter field;\npossible types are many2one, many2many, selection.</p>"
+        },
+        "kwargs": {
+          "kind": "VAR_KEYWORD",
+          "doc": "<p>additional features</p><table class=\"docutils field-list\" frame=\"void\" rules=\"none\">\n<col class=\"field-name\" />\n<col class=\"field-body\" />\n<tbody valign=\"top\">\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param category_domain:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">domain generated by categories.\nDefault is <tt class=\"docutils literal\">[]</tt>.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param comodel_domain:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">domain of field values (if relational)\n(this parameter is used in <tt class=\"docutils literal\">_search_panel_range</tt>).\nDefault is <tt class=\"docutils literal\">[]</tt>.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param enable_counters:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">whether to count records by value.\nDefault is <tt class=\"docutils literal\">False</tt>.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\">param expand:</th><td class=\"field-body\">whether to return the full range of field values in\n<tt class=\"docutils literal\">comodel_domain</tt> or only the field image values.\nDefault is <tt class=\"docutils literal\">False</tt>.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param filter_domain:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">domain generated by filters.\nDefault is <tt class=\"docutils literal\">[]</tt>.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\">param group_by:</th><td class=\"field-body\">extra field to read on comodel, to group comodel\nrecords.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param group_domain:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">dict, one domain for each activated group for\nthe group_by (if any). Those domains are used to fech accurate\ncounters for values in each group.\nDefault is <tt class=\"docutils literal\">[]</tt> (many2one case) or <tt class=\"docutils literal\">None</tt>.</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\">param limit:</th><td class=\"field-body\">integer, maximal number of values to fetch.\nDefault is <tt class=\"docutils literal\">None</tt> (no limit).</td>\n</tr>\n<tr class=\"field\"><th class=\"field-name\" colspan=\"2\">param search_domain:</th></tr>\n<tr class=\"field\"><td>&nbsp;</td><td class=\"field-body\">base domain of search. Default is <tt class=\"docutils literal\">[]</tt>.</td>\n</tr>\n</tbody>\n</table>"
+        }
+      },
+      "return": {
+        "doc": "<pre class=\"literal-block\">\n{\n    'values': a list of possible values, each being a dict with keys\n        'id' (value),\n        'name' (value label),\n        '__count' (how many records with that value),\n        'group_id' (value of group), set if a group_by has been provided,\n        'group_name' (label of group), set if a group_by has been provided\n}\n</pre><p>or an object with an error message when limit is defined and reached.</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return possible values of the field field_name (case select=&quot;multi&quot;),\npossibly with counters and groups.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "search_panel_select_range": {
+      "signature": "(field_name, kwargs)",
+      "parameters": {
+        "field_name": {
+          "doc": "<p>the name of a field; of type many2one or selection.</p>"
+        },
+        "kwargs": {
+          "kind": "VAR_KEYWORD",
+          "doc": "<p>additional features</p><ul class=\"simple\">\n<li>category_domain: domain generated by categories.\nDefault is <tt class=\"docutils literal\">[]</tt>.</li>\n<li>comodel_domain: domain of field values (if relational).\nDefault is <tt class=\"docutils literal\">[]</tt>.</li>\n<li>enable_counters: whether to count records by value.\nDefault is <tt class=\"docutils literal\">False</tt>.</li>\n<li>expand: whether to return the full range of field values in\ncomodel_domain or only the field image values (possibly\nfiltered and/or completed with parents if hierarchize is set).\nDefault is <tt class=\"docutils literal\">False</tt>.</li>\n<li>filter_domain: domain generated by filters.\nDefault is <tt class=\"docutils literal\">[]</tt>.</li>\n<li>hierarchize: determines if the categories must be displayed\nhierarchically (if possible). If set to true and\n<tt class=\"docutils literal\">_parent_name</tt> is set on the comodel field, the information\nnecessary for the hierarchization will be returned.\nDefault is <tt class=\"docutils literal\">True</tt>.</li>\n<li>limit: integer, maximal number of values to fetch.\nDefault is <tt class=\"docutils literal\">None</tt> (no limit).</li>\n<li>search_domain: base domain of search. Default is <tt class=\"docutils literal\">[]</tt>.</li>\n</ul>"
+        }
+      },
+      "return": {
+        "doc": "<pre class=\"literal-block\">\n{\n    'parent_field': parent field on the comodel of field, or False\n    'values': array of dictionaries containing some info on the records\n              available on the comodel of the field 'field_name'.\n              The display name, the __count (how many records with that value)\n              and possibly parent_field are fetched.\n}\n</pre><p>or an object with an error message when limit is defined and is reached.</p>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Return possible values of the field field_name (case select=&quot;one&quot;),\npossibly with counters, and the parent field (if any and required)\nused to hierarchize them.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "search_read": {
+      "signature": "(domain=None, fields=None, offset=0, limit=None, order=None, read_kwargs) -> list[ValuesType]",
+      "parameters": {
+        "domain": {
+          "default": null,
+          "annotation": "DomainType | None",
+          "doc": "<p>Search domain, see <tt class=\"docutils literal\">args</tt> parameter in <tt class=\"docutils literal\">search</tt>.\nDefaults to an empty domain that will match all records.</p>"
+        },
+        "fields": {
+          "default": null,
+          "annotation": "Sequence[str] | None",
+          "doc": "<p>List of fields to read, see <tt class=\"docutils literal\">fields</tt> parameter in <tt class=\"docutils literal\">read</tt>.\nDefaults to all fields.</p>"
+        },
+        "offset": {
+          "default": 0,
+          "annotation": "int",
+          "doc": "<p>Number of records to skip, see <tt class=\"docutils literal\">offset</tt> parameter in <tt class=\"docutils literal\">search</tt>.\nDefaults to 0.</p>"
+        },
+        "limit": {
+          "default": null,
+          "annotation": "int | None",
+          "doc": "<p>Maximum number of records to return, see <tt class=\"docutils literal\">limit</tt> parameter in <tt class=\"docutils literal\">search</tt>.\nDefaults to no limit.</p>"
+        },
+        "order": {
+          "default": null,
+          "annotation": "str | None",
+          "doc": "<p>Columns to sort result, see <tt class=\"docutils literal\">order</tt> parameter in <tt class=\"docutils literal\">search</tt>.\nDefaults to no sort.</p>"
+        },
+        "read_kwargs": {
+          "kind": "VAR_KEYWORD",
+          "doc": "<p>All read keywords arguments used to call\n<tt class=\"docutils literal\"><span class=\"pre\">read(...,</span> **read_kwargs)</tt> method e.g. you can use\n<tt class=\"docutils literal\"><span class=\"pre\">search_read(...,</span> <span class=\"pre\">load='')</span></tt> in order to avoid computing display_name</p>"
+        }
+      },
+      "return": {
+        "annotation": "list[ValuesType]",
+        "doc": "<p>List of dictionaries containing the asked fields.</p>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Perform a <tt class=\"docutils literal\">search_fetch</tt> followed by a <tt class=\"docutils literal\">_read_format</tt>.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "unlink": {
+      "signature": "() -> typing.Literal[True]",
+      "parameters": {},
+      "return": {
+        "annotation": "typing.Literal[True]"
+      },
+      "raise": {
+        "AccessError": "<p>if the user is not allowed to delete all the given records</p>",
+        "UserError": "<p>if the record is default property for other records</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Delete the records in <tt class=\"docutils literal\">self</tt>.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "update_field_translations": {
+      "signature": "(field_name, translations, source_lang='') -> bool",
+      "parameters": {
+        "field_name": {
+          "annotation": "str"
+        },
+        "translations": {
+          "annotation": "dict[str, str | typing.Literal[False] | dict[str, str]]"
+        },
+        "source_lang": {
+          "default": "",
+          "annotation": "str"
+        }
+      },
+      "return": {
+        "annotation": "bool"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Update the translations for a given field</p>\n<p>See 'self._update_field_translations' docstring for details.</p>\n</div>",
+      "model": "core",
+      "module": "core"
+    },
+    "view_header_get": {
+      "signature": "(view_id, view_type)",
+      "parameters": {
+        "view_id": {},
+        "view_type": {}
+      },
+      "api": [
+        "model"
+      ],
+      "model": "base",
+      "module": "base"
+    },
+    "web_gantt_format_property_fields": {
+      "signature": "(vals) -> dict",
+      "parameters": {
+        "vals": {
+          "doc": "<p>dict containing the new vals for the moved pill</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict",
+        "doc": "<p>the vals dict with formatted property fields</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Format the property fields in order to be written.</p>\n<p>Get all property fields in order to build the whole property field dict.\nThis process is necessary to avoid losing data on write as the property fields are stored into a unique field.</p>\n</div>",
+      "model": "base",
+      "module": "web_gantt"
+    },
+    "web_gantt_init_old_vals_per_pill_id": {
+      "signature": "(vals)",
+      "parameters": {
+        "vals": {}
+      },
+      "model": "base",
+      "module": "web_gantt"
+    },
+    "web_gantt_reschedule": {
+      "signature": "(vals, reschedule_method, record_id, dependency_field_name, dependency_inverted_field_name, start_date_field_name, stop_date_field_name) -> dict",
+      "parameters": {
+        "vals": {
+          "doc": "<p>dict containing the new vals for the moved pill</p>"
+        },
+        "reschedule_method": {
+          "doc": "<p>The method of the rescheduling, either 'maintainBuffer' or 'consumeBuffer'.</p>"
+        },
+        "record_id": {
+          "doc": "<p>The moved record.</p>"
+        },
+        "dependency_field_name": {
+          "doc": "<p>The field name representing the relation between the master and slave records.</p>"
+        },
+        "dependency_inverted_field_name": {
+          "doc": "<p>The field name representing the relation between the slave and parent records.</p>"
+        },
+        "start_date_field_name": {
+          "doc": "<p>The start date field used in the Gantt view.</p>"
+        },
+        "stop_date_field_name": {
+          "doc": "<p>The stop date field used in the Gantt view.</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict",
+        "doc": "<p>A dictionary with the following structure:</p><ul class=\"simple\">\n<li>type: Notification type.</li>\n<li>message: Notification message.</li>\n<li>old_vals_per_pill_id: A dictionary where the key is the pill ID, and the value is\nanother dictionary containing the start and stop dates before rescheduling.</li>\n</ul>"
+      },
+      "api": [
+        "model"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Reschedule a record according to the provided parameters.</p>\n</div>",
+      "model": "base",
+      "module": "web_gantt"
+    },
+    "web_name_search": {
+      "signature": "(name, specification, domain=None, operator='ilike', limit=100)",
+      "parameters": {
+        "name": {},
+        "specification": {},
+        "domain": {
+          "default": null
+        },
+        "operator": {
+          "default": "ilike"
+        },
+        "limit": {
+          "default": 100
+        }
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "model": "base",
+      "module": "web"
+    },
+    "web_override_translations": {
+      "signature": "(values)",
+      "parameters": {
+        "values": {
+          "doc": "<p>dictionary of the translations to apply for each field name\nex: <tt class=\"docutils literal\">{ &quot;field_name&quot;: &quot;new_value&quot; }</tt></p>"
+        }
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>This method is used to override all the modal translations of the given fields\nwith the provided value for each field.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "web_read": {
+      "signature": "(specification) -> list[dict]",
+      "parameters": {
+        "specification": {
+          "annotation": "dict[str, dict]"
+        }
+      },
+      "return": {
+        "annotation": "list[dict]"
+      },
+      "api": [
+        "readonly"
+      ],
+      "model": "base",
+      "module": "web"
+    },
+    "web_read_group": {
+      "signature": "(domain, groupby, aggregates=(), limit=None, offset=0, order=None, auto_unfold=False, opening_info=None, unfold_read_specification=None, unfold_read_default_limit=80, groupby_read_specification=None) -> dict[str, int | list]",
+      "parameters": {
+        "domain": {
+          "annotation": "DomainType",
+          "doc": "<p><tt class=\"docutils literal\">A search domain &lt;reference/orm/domains&gt;</tt>.</p>"
+        },
+        "groupby": {
+          "annotation": "list[str] | tuple[str, ...]",
+          "doc": "<p>A list of groupby specification at each level, see <tt class=\"docutils literal\">~.formatted_read_group</tt>.</p>"
+        },
+        "aggregates": {
+          "default": [],
+          "annotation": "Sequence[str]",
+          "doc": "<p>A list of aggregate specifications. see <tt class=\"docutils literal\">~.formatted_read_group</tt></p>"
+        },
+        "limit": {
+          "default": null,
+          "annotation": "int | None",
+          "doc": "<p>The maximum number of top-level groups to return. see <tt class=\"docutils literal\">~.formatted_read_group</tt></p>"
+        },
+        "offset": {
+          "default": 0,
+          "annotation": "int",
+          "doc": "<p>The offset for the top-level groups. see <tt class=\"docutils literal\">~.formatted_read_group</tt></p>"
+        },
+        "order": {
+          "default": null,
+          "annotation": "str | None",
+          "doc": "<p>A sort string, as used in <tt class=\"docutils literal\">~.search</tt></p>"
+        },
+        "auto_unfold": {
+          "kind": "KEYWORD_ONLY",
+          "default": false,
+          "annotation": "bool",
+          "doc": "<p>If <cite>True</cite>, automatically unfolds the first 10 groups according to their\n<cite>__fold</cite> key, if present; otherwise, it is unfolded by default.\nThis is typically <cite>True</cite> for kanban views and <cite>False</cite> for list views.</p>"
+        },
+        "opening_info": {
+          "kind": "KEYWORD_ONLY",
+          "default": null,
+          "annotation": "list[dict] | None",
+          "doc": "<p>The state of currently opened groups, used for reloading.</p><pre class=\"literal-block\">\nopening_info = [{\n    &quot;value&quot;: raw_value_groupby,\n    &quot;folded&quot;: True or False,\n    [&quot;offset&quot;: int,]  # present if unfolded\n    [&quot;limit&quot;: int,]  # present if unfolded\n    [&quot;progressbar_domain&quot;: progressbar_domain,]  # present if unfolded, e.g., when clicking on a progress bar section\n    [&quot;groups&quot;: &lt;opening_info&gt;,]  # present if unfolded\n}]\n</pre>"
+        },
+        "unfold_read_specification": {
+          "kind": "KEYWORD_ONLY",
+          "default": null,
+          "annotation": "dict[str, dict] | None",
+          "doc": "<p>The read specification for <tt class=\"docutils literal\">~.web_read</tt> when unfolding a group.</p>"
+        },
+        "unfold_read_default_limit": {
+          "kind": "KEYWORD_ONLY",
+          "default": 80,
+          "annotation": "int | None",
+          "doc": "<p>The default record limit to apply when unfolding a group.</p>"
+        },
+        "groupby_read_specification": {
+          "kind": "KEYWORD_ONLY",
+          "default": null,
+          "annotation": "dict[str, dict] | None",
+          "doc": "<p>The <tt class=\"docutils literal\">~.web_read</tt> specification for reading the records\nthat are being grouped on. This is mainly for list views with &lt;groupby&gt; leaves.\n{&lt;groupby_spec&gt;: &lt;read_specification&gt;}</p>"
+        }
+      },
+      "return": {
+        "annotation": "dict[str, int | list]",
+        "doc": "<p>A dictionary with the following structure:</p><pre class=\"literal-block\">\n{\n    'groups': &lt;groups&gt;,\n    'length': &lt;total_group_count&gt;,\n}\n\nWhere &lt;groups&gt; is the result of :meth:`~.formatted_read_group`, but with an\nadded `__groups` key for subgroups or a `__records` key for the result of :meth:`~.web_read`\nfor records within the group.\n</pre>"
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "doc": "<div class=\"document\">\n\n\n<p>Serves as the primary method for loading grouped data in list and kanban views.</p>\n<p>This method wraps <tt class=\"docutils literal\">~.formatted_read_group</tt> to return both the grouped\ndata and the total number of groups matching the search domain. It also\nconditionally opens (unfolds) groups based on the <cite>auto_unfold</cite> parameter\nand the <cite>__fold</cite> key returned by <tt class=\"docutils literal\">~.formatted_read_group</tt>.</p>\n<p>A group is considered &quot;open&quot; if it contains a <cite>__records</cite> or <cite>__groups</cite> key.\n- <cite>__records</cite>: The result of a <tt class=\"docutils literal\">~.web_search_read</tt> call for the group.\n- <cite>__groups</cite>: The results of subgroupings.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "web_resequence": {
+      "signature": "(specification, field_name='sequence', offset=0) -> list[dict]",
+      "parameters": {
+        "specification": {
+          "annotation": "dict[str, dict]",
+          "doc": "<p>specification for the read of the\nresequenced records</p>"
+        },
+        "field_name": {
+          "default": "sequence",
+          "annotation": "str",
+          "doc": "<p>field used for sequence specification,\ndefaults to <tt class=\"docutils literal\">&quot;sequence&quot;</tt></p>"
+        },
+        "offset": {
+          "default": 0,
+          "annotation": "int",
+          "doc": "<p>sequence number for first record in <tt class=\"docutils literal\">ids</tt>,\nallows starting the resequencing from an arbitrary number,\ndefaults to <tt class=\"docutils literal\">0</tt></p>"
+        }
+      },
+      "return": {
+        "annotation": "list[dict]"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Re-sequences a number of records in the model, by their ids.</p>\n<p>The re-sequencing starts at the first record of <tt class=\"docutils literal\">ids</tt>, the\nsequence number starts at <tt class=\"docutils literal\">offset</tt> and is incremented by one\nafter each record.</p>\n<p>The returning value is a read of the resequenced records with\nthe specification given in the parameter.</p>\n</div>",
+      "model": "base",
+      "module": "web"
+    },
+    "web_save": {
+      "signature": "(vals, specification, next_id=None) -> list[dict]",
+      "parameters": {
+        "vals": {},
+        "specification": {
+          "annotation": "dict[str, dict]"
+        },
+        "next_id": {
+          "default": null
+        }
+      },
+      "return": {
+        "annotation": "list[dict]"
+      },
+      "model": "base",
+      "module": "web"
+    },
+    "web_save_multi": {
+      "signature": "(vals_list, specification) -> list[dict]",
+      "parameters": {
+        "vals_list": {
+          "annotation": "list[dict]"
+        },
+        "specification": {
+          "annotation": "dict[str, dict]"
+        }
+      },
+      "return": {
+        "annotation": "list[dict]"
+      },
+      "model": "base",
+      "module": "web"
+    },
+    "web_search_read": {
+      "signature": "(domain, specification, offset=0, limit=None, order=None, count_limit=None)",
+      "parameters": {
+        "domain": {},
+        "specification": {},
+        "offset": {
+          "default": 0
+        },
+        "limit": {
+          "default": null
+        },
+        "order": {
+          "default": null
+        },
+        "count_limit": {
+          "default": null
+        }
+      },
+      "api": [
+        "model",
+        "readonly"
+      ],
+      "model": "base",
+      "module": "web"
+    },
+    "write": {
+      "signature": "(vals) -> typing.Literal[True]",
+      "parameters": {
+        "vals": {
+          "annotation": "ValuesType",
+          "doc": "<p>fields to update and the value to set on them</p>"
+        }
+      },
+      "return": {
+        "annotation": "typing.Literal[True]"
+      },
+      "raise": {
+        "AccessError": "<p>if user is not allowed to modify the specified records/fields</p>",
+        "ValidationError": "<p>if invalid values are specified for selection fields</p>",
+        "UserError": "<p>if a loop would be created in a hierarchy of objects a result of the operation (such as setting an object as its own parent)</p>"
+      },
+      "doc": "<div class=\"document\">\n\n\n<p>Update all records in <tt class=\"docutils literal\">self</tt> with the provided values.</p>\n<ul>\n<li><p class=\"first\">For numeric fields (<tt class=\"docutils literal\">~odoo.fields.Integer</tt>,\n<tt class=\"docutils literal\">~odoo.fields.Float</tt>) the value should be of the\ncorresponding type</p>\n</li>\n<li><p class=\"first\">For <tt class=\"docutils literal\">~odoo.fields.Boolean</tt>, the value should be a\n<tt class=\"docutils literal\">python:bool</tt></p>\n</li>\n<li><p class=\"first\">For <tt class=\"docutils literal\">~odoo.fields.Selection</tt>, the value should match the\nselection values (generally <tt class=\"docutils literal\">python:str</tt>, sometimes\n<tt class=\"docutils literal\">python:int</tt>)</p>\n</li>\n<li><p class=\"first\">For <tt class=\"docutils literal\">~odoo.fields.Many2one</tt>, the value should be the\ndatabase identifier of the record to set</p>\n</li>\n<li><p class=\"first\">The expected value of a <tt class=\"docutils literal\">~odoo.fields.One2many</tt> or\n<tt class=\"docutils literal\">~odoo.fields.Many2many</tt> relational field is a list of\n<tt class=\"docutils literal\">~odoo.fields.Command</tt> that manipulate the relation the\nimplement. There are a total of 7 commands:\n<tt class=\"docutils literal\">~odoo.fields.Command.create</tt>,\n<tt class=\"docutils literal\">~odoo.fields.Command.update</tt>,\n<tt class=\"docutils literal\">~odoo.fields.Command.delete</tt>,\n<tt class=\"docutils literal\">~odoo.fields.Command.unlink</tt>,\n<tt class=\"docutils literal\">~odoo.fields.Command.link</tt>,\n<tt class=\"docutils literal\">~odoo.fields.Command.clear</tt>, and\n<tt class=\"docutils literal\">~odoo.fields.Command.set</tt>.</p>\n</li>\n<li><p class=\"first\">For <tt class=\"docutils literal\">~odoo.fields.Date</tt> and <cite>~odoo.fields.Datetime</cite>,\nthe value should be either a date(time), or a string.</p>\n<div class=\"admonition warning\">\n<p class=\"first admonition-title\">Warning</p>\n<p class=\"last\">If a string is provided for Date(time) fields,\nit must be UTC-only and formatted according to\n<tt class=\"docutils literal\">odoo.tools.misc.DEFAULT_SERVER_DATE_FORMAT</tt> and\n<tt class=\"docutils literal\">odoo.tools.misc.DEFAULT_SERVER_DATETIME_FORMAT</tt></p>\n</div>\n</li>\n<li><p class=\"first\">Other non-relational fields use a string for value</p>\n</li>\n</ul>\n</div>",
+      "model": "core",
+      "module": "core"
+    }
+  }
+}
